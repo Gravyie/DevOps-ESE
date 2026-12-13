@@ -31,8 +31,13 @@ resource "aws_iam_role" "github_deploy" {
       Principal = { Federated = local.github_oidc_arn }
       Condition = {
         StringEquals = { "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com" }
-        # only the main branch of this repo, via the protected 'production' environment
-        StringLike = { "token.actions.githubusercontent.com:sub" = "repo:${var.github_repo}:environment:production" }
+        # Only this repo, and only through the protected 'production' environment (required reviewer).
+        # GitHub issues either the classic subject (repo:owner/name:...) or the immutable one
+        # (repo:owner@<id>/name@<id>:...), which survives renames; accept both, nothing wider.
+        StringLike = { "token.actions.githubusercontent.com:sub" = [
+          "repo:${var.github_repo}:environment:production",
+          "repo:${split("/", var.github_repo)[0]}@*/${split("/", var.github_repo)[1]}@*:environment:production",
+        ] }
       }
     }]
   })
