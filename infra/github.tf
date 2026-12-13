@@ -54,6 +54,17 @@ resource "aws_iam_role_policy" "github_deploy" {
         Action = ["cloudformation:CreateChangeSet", "cloudformation:ExecuteChangeSet", "cloudformation:DescribeChangeSet",
           "cloudformation:DeleteChangeSet", "cloudformation:DescribeStacks", "cloudformation:DescribeStackEvents",
       "cloudformation:GetTemplate", "cloudformation:UpdateStack"] },
+      # Post-deploy verification. DetectStackDrift reads each resource with the caller's own
+      # credentials, so the role also needs read-only access to what the stack contains.
+      { Sid      = "VerifyNoDrift", Effect = "Allow",
+        Resource = "arn:aws:cloudformation:${var.region}:${local.account}:stack/${local.stack}/*",
+      Action = ["cloudformation:DetectStackDrift", "cloudformation:DetectStackResourceDrift", "cloudformation:DescribeStackResourceDrifts", "cloudformation:DescribeStackResources"] },
+      { Sid = "DriftStatusAndResourceReads", Effect = "Allow", Resource = "*",
+        Action = ["cloudformation:DescribeStackDriftDetectionStatus",
+          "ec2:DescribeVpcs", "ec2:DescribeVpcAttribute", "ec2:DescribeSecurityGroups", "ec2:DescribeSecurityGroupRules",
+          "s3:GetBucketPublicAccessBlock", "s3:GetBucketVersioning", "s3:GetEncryptionConfiguration", "s3:GetBucketTagging",
+          "s3:GetBucketPolicy", "s3:GetBucketAcl", "s3:GetBucketLocation", "s3:GetBucketOwnershipControls", "s3:GetLifecycleConfiguration",
+      "ssm:GetParameter", "ssm:GetParameters", "ssm:DescribeParameters", "ssm:ListTagsForResource"] },
       { Sid = "ValidateTemplates", Effect = "Allow", Resource = "*",
       Action = ["cloudformation:ValidateTemplate", "cloudformation:GetTemplateSummary"] },
       { Sid = "PassExecRoleOnly", Effect = "Allow", Resource = aws_iam_role.cfn_exec.arn, Action = "iam:PassRole",

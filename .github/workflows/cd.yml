@@ -59,3 +59,5 @@ jobs:
             [ "$s" != "DETECTION_IN_PROGRESS" ] && break; sleep 2; done
           aws cloudformation describe-stack-drift-detection-status --stack-drift-detection-id "$id" \
             --query '{status:StackDriftStatus,drifted:DriftedStackResourceCount}'
+          s=$(aws cloudformation describe-stack-drift-detection-status --stack-drift-detection-id "$id" --query StackDriftStatus --output text)
+          [ "$s" = "IN_SYNC" ] || { echo "::error::live stack is $s after deploy"; exit 1; }
