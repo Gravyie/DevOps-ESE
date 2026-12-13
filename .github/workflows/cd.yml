@@ -1,0 +1,57 @@
+name: cd
+# The ONLY legitimate path for changing the workload: PR -> CI gate -> merge -> this job.
+# Any other change (console, CLI) is drift, and Plumb reverts it.
+on:
+  push:
+    branches: [main]
+    paths: ["workload/payments-api.yaml", "policies/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # OIDC: GitHub proves who it is, AWS issues short-lived credentials
+
+concurrency:
+  group: deploy-workload
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/aws-cloudformation/cloudformation-guard/main/install-guard.sh | sh
+          ~/.guard/bin/cfn-guard validate -r policies/workload.guard -d workload/payments-api.yaml
+
+  deploy:
+    needs: gate
+    # Switched off unless the repo variable is set. After the demo, `make down` deletes the role,
+    # so even an accidental run cannot create cost.
+    if: vars.PLUMB_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production   # protection rule = required reviewer before deploy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.PLUMB_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'ap-south-1' }}
+      - name: preview change set
+        run: |
+          aws cloudformation deploy --stack-name payments-api --template-file workload/payments-api.yaml \
+            --role-arn "${{ vars.PLUMB_CFN_EXEC_ROLE_ARN }}" --no-execute-changeset --no-fail-on-empty-changeset \
+            --tags plumb:governed=true owner=team-payments cost-center=cc-1042 project=plumb managed-by=terraform repo=${{ github.repository }}
+      - name: deploy
+        run: |
+          aws cloudformation deploy --stack-name payments-api --template-file workload/payments-api.yaml \
+            --role-arn "${{ vars.PLUMB_CFN_EXEC_ROLE_ARN }}" --no-fail-on-empty-changeset \
+            --tags plumb:governed=true owner=team-payments cost-center=cc-1042 project=plumb managed-by=terraform repo=${{ github.repository }}
+      - name: verify no drift after deploy
+        run: |
+          id=$(aws cloudformation detect-stack-drift --stack-name payments-api --query StackDriftDetectionId --output text)
+          for i in $(seq 1 30); do
+            s=$(aws cloudformation describe-stack-drift-detection-status --stack-drift-detection-id "$id" --query DetectionStatus --output text)
+            [ "$s" != "DETECTION_IN_PROGRESS" ] && break; sleep 2; done
+          aws cloudformation describe-stack-drift-detection-status --stack-drift-detection-id "$id" \
+            --query '{status:StackDriftStatus,drifted:DriftedStackResourceCount}'
