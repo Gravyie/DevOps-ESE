@@ -1,0 +1,830 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "plumb/docs/diagrams/generate.py",
+ "elements": [
+  {
+   "type": "text",
+   "id": "tx1",
+   "x": 40,
+   "y": 20,
+   "text": "Sequence: an engineer opens port 22 in the console",
+   "originalText": "Sequence: an engineer opens port 22 in the console",
+   "fontSize": 30,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "eng",
+   "x": 60,
+   "y": 80,
+   "width": 160,
+   "height": 70,
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "t_eng",
+     "type": "text"
+    }
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "t_eng",
+   "x": 66,
+   "y": 86,
+   "width": 148,
+   "height": 58,
+   "text": "Engineer",
+   "originalText": "Engineer",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "eng",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "line",
+   "id": "l_eng",
+   "x": 140,
+   "y": 150,
+   "width": 0,
+   "height": 820,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     820
+    ]
+   ],
+   "strokeColor": "#adb5bd",
+   "strokeStyle": "dashed",
+   "strokeWidth": 1
+  },
+  {
+   "type": "rectangle",
+   "id": "ec2",
+   "x": 280,
+   "y": 80,
+   "width": 160,
+   "height": 70,
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "t_ec2",
+     "type": "text"
+    }
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "t_ec2",
+   "x": 286,
+   "y": 86,
+   "width": 148,
+   "height": 58,
+   "text": "EC2 API",
+   "originalText": "EC2 API",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "ec2",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "line",
+   "id": "l_ec2",
+   "x": 360,
+   "y": 150,
+   "width": 0,
+   "height": 820,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     820
+    ]
+   ],
+   "strokeColor": "#adb5bd",
+   "strokeStyle": "dashed",
+   "strokeWidth": 1
+  },
+  {
+   "type": "rectangle",
+   "id": "ct",
+   "x": 500,
+   "y": 80,
+   "width": 160,
+   "height": 70,
+   "backgroundColor": "#ffd8a8",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "t_ct",
+     "type": "text"
+    }
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "t_ct",
+   "x": 506,
+   "y": 86,
+   "width": 148,
+   "height": 58,
+   "text": "CloudTrail +\nEventBridge",
+   "originalText": "CloudTrail +\nEventBridge",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "ct",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "line",
+   "id": "l_ct",
+   "x": 580,
+   "y": 150,
+   "width": 0,
+   "height": 820,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     820
+    ]
+   ],
+   "strokeColor": "#adb5bd",
+   "strokeStyle": "dashed",
+   "strokeWidth": 1
+  },
+  {
+   "type": "rectangle",
+   "id": "lam",
+   "x": 720,
+   "y": 80,
+   "width": 160,
+   "height": 70,
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "t_lam",
+     "type": "text"
+    }
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "t_lam",
+   "x": 726,
+   "y": 86,
+   "width": 148,
+   "height": 58,
+   "text": "Drift\nresponder",
+   "originalText": "Drift\nresponder",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "lam",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "line",
+   "id": "l_lam",
+   "x": 800,
+   "y": 150,
+   "width": 0,
+   "height": 820,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     820
+    ]
+   ],
+   "strokeColor": "#adb5bd",
+   "strokeStyle": "dashed",
+   "strokeWidth": 1
+  },
+  {
+   "type": "rectangle",
+   "id": "cfn",
+   "x": 940,
+   "y": 80,
+   "width": 160,
+   "height": 70,
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "t_cfn",
+     "type": "text"
+    }
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "t_cfn",
+   "x": 946,
+   "y": 86,
+   "width": 148,
+   "height": 58,
+   "text": "CloudFormation",
+   "originalText": "CloudFormation",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "cfn",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "line",
+   "id": "l_cfn",
+   "x": 1020,
+   "y": 150,
+   "width": 0,
+   "height": 820,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     820
+    ]
+   ],
+   "strokeColor": "#adb5bd",
+   "strokeStyle": "dashed",
+   "strokeWidth": 1
+  },
+  {
+   "type": "rectangle",
+   "id": "ddb",
+   "x": 1160,
+   "y": 80,
+   "width": 160,
+   "height": 70,
+   "backgroundColor": "#c3fae8",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "t_ddb",
+     "type": "text"
+    }
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "t_ddb",
+   "x": 1166,
+   "y": 86,
+   "width": 148,
+   "height": 58,
+   "text": "Ledger +\nSNS",
+   "originalText": "Ledger +\nSNS",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "ddb",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "line",
+   "id": "l_ddb",
+   "x": 1240,
+   "y": 150,
+   "width": 0,
+   "height": 820,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     820
+    ]
+   ],
+   "strokeColor": "#adb5bd",
+   "strokeStyle": "dashed",
+   "strokeWidth": 1
+  },
+  {
+   "type": "arrow",
+   "id": "s2",
+   "x": 140,
+   "y": 190,
+   "width": 220,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     220,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeStyle": "solid"
+  },
+  {
+   "type": "text",
+   "id": "tx3",
+   "x": 150,
+   "y": 164,
+   "text": "AuthorizeSecurityGroupIngress 22 from 0.0.0.0/0",
+   "originalText": "AuthorizeSecurityGroupIngress 22 from 0.0.0.0/0",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "text",
+   "id": "tx4",
+   "x": 1350,
+   "y": 180,
+   "text": "t = 0",
+   "originalText": "t = 0",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#e8590c",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "arrow",
+   "id": "s5",
+   "x": 360,
+   "y": 256,
+   "width": 220,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     220,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "tx6",
+   "x": 370,
+   "y": 230,
+   "text": "management event recorded",
+   "originalText": "management event recorded",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "arrow",
+   "id": "s7",
+   "x": 580,
+   "y": 322,
+   "width": 220,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     220,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeStyle": "solid"
+  },
+  {
+   "type": "text",
+   "id": "tx8",
+   "x": 590,
+   "y": 296,
+   "text": "'AWS API Call via CloudTrail'",
+   "originalText": "'AWS API Call via CloudTrail'",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "text",
+   "id": "tx9",
+   "x": 1350,
+   "y": 312,
+   "text": "about 1-3 min",
+   "originalText": "about 1-3 min",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#e8590c",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "text",
+   "id": "tx10",
+   "x": 814,
+   "y": 378,
+   "text": "parse, loop guard, resolve stack by physical id",
+   "originalText": "parse, loop guard, resolve stack by physical id",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "arrow",
+   "id": "s11",
+   "x": 800,
+   "y": 454,
+   "width": 220,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     220,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeStyle": "solid"
+  },
+  {
+   "type": "text",
+   "id": "tx12",
+   "x": 810,
+   "y": 428,
+   "text": "DetectStackResourceDrift(ApiSecurityGroup)",
+   "originalText": "DetectStackResourceDrift(ApiSecurityGroup)",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "arrow",
+   "id": "s13",
+   "x": 1020,
+   "y": 520,
+   "width": 220,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -220,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "tx14",
+   "x": 810,
+   "y": 494,
+   "text": "MODIFIED: ADD /SecurityGroupIngress/1",
+   "originalText": "MODIFIED: ADD /SecurityGroupIngress/1",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "text",
+   "id": "tx15",
+   "x": 1350,
+   "y": 510,
+   "text": "MTTD measured",
+   "originalText": "MTTD measured",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#e8590c",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "arrow",
+   "id": "s16",
+   "x": 800,
+   "y": 586,
+   "width": 440,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     440,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeStyle": "solid"
+  },
+  {
+   "type": "text",
+   "id": "tx17",
+   "x": 810,
+   "y": 560,
+   "text": "incident DETECTED, policy net.ingress -> auto_revert",
+   "originalText": "incident DETECTED, policy net.ingress -> auto_revert",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "arrow",
+   "id": "s18",
+   "x": 800,
+   "y": 652,
+   "width": 440,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -440,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#e8590c",
+   "strokeStyle": "solid"
+  },
+  {
+   "type": "text",
+   "id": "tx19",
+   "x": 370,
+   "y": 626,
+   "text": "RevokeSecurityGroupIngress (only the rogue rule)",
+   "originalText": "RevokeSecurityGroupIngress (only the rogue rule)",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "text",
+   "id": "tx20",
+   "x": 1350,
+   "y": 642,
+   "text": "~1 s",
+   "originalText": "~1 s",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#e8590c",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "arrow",
+   "id": "s21",
+   "x": 800,
+   "y": 718,
+   "width": 220,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     220,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeStyle": "solid"
+  },
+  {
+   "type": "text",
+   "id": "tx22",
+   "x": 810,
+   "y": 692,
+   "text": "DetectStackResourceDrift again (VERIFY)",
+   "originalText": "DetectStackResourceDrift again (VERIFY)",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "arrow",
+   "id": "s23",
+   "x": 1020,
+   "y": 784,
+   "width": 220,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -220,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "tx24",
+   "x": 810,
+   "y": 758,
+   "text": "IN_SYNC",
+   "originalText": "IN_SYNC",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "arrow",
+   "id": "s25",
+   "x": 800,
+   "y": 850,
+   "width": 440,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     440,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeStyle": "solid"
+  },
+  {
+   "type": "text",
+   "id": "tx26",
+   "x": 810,
+   "y": 824,
+   "text": "RESOLVED + MTTR, SNS email, EMF metric",
+   "originalText": "RESOLVED + MTTR, SNS email, EMF metric",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "text",
+   "id": "tx27",
+   "x": 1350,
+   "y": 840,
+   "text": "MTTR measured",
+   "originalText": "MTTR measured",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#e8590c",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "arrow",
+   "id": "s28",
+   "x": 360,
+   "y": 916,
+   "width": 220,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     220,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "strokeStyle": "dashed"
+  },
+  {
+   "type": "text",
+   "id": "tx29",
+   "x": 370,
+   "y": 890,
+   "text": "Revoke by plumb-drift-responder: ignored (loop guard)",
+   "originalText": "Revoke by plumb-drift-responder: ignored (loop guard)",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "autoResize": true,
+   "lineHeight": 1.25
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff"
+ },
+ "files": {}
+}

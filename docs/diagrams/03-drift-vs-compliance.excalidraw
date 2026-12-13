@@ -1,0 +1,693 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "plumb/docs/diagrams/generate.py",
+ "elements": [
+  {
+   "type": "text",
+   "id": "tx1",
+   "x": 40,
+   "y": 20,
+   "text": "Two questions, one writer per resource",
+   "originalText": "Two questions, one writer per resource",
+   "fontSize": 30,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "text",
+   "id": "tx2",
+   "x": 40,
+   "y": 60,
+   "text": "Drift: does live match Git?   Compliance: is live safe?   They are different, and both are needed.",
+   "originalText": "Drift: does live match Git?   Compliance: is live safe?   They are different, and both are needed.",
+   "fontSize": 18,
+   "fontFamily": 1,
+   "strokeColor": "#5c5c5c",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "text",
+   "id": "tx3",
+   "x": 330,
+   "y": 120,
+   "text": "Live matches Git",
+   "originalText": "Live matches Git",
+   "fontSize": 18,
+   "fontFamily": 1,
+   "strokeColor": "#5c5c5c",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "text",
+   "id": "tx4",
+   "x": 720,
+   "y": 120,
+   "text": "Live differs from Git (drift)",
+   "originalText": "Live differs from Git (drift)",
+   "fontSize": 18,
+   "fontFamily": 1,
+   "strokeColor": "#5c5c5c",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "text",
+   "id": "tx5",
+   "x": 60,
+   "y": 200,
+   "text": "Compliant",
+   "originalText": "Compliant",
+   "fontSize": 18,
+   "fontFamily": 1,
+   "strokeColor": "#5c5c5c",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "text",
+   "id": "tx6",
+   "x": 40,
+   "y": 360,
+   "text": "Non-compliant",
+   "originalText": "Non-compliant",
+   "fontSize": 18,
+   "fontFamily": 1,
+   "strokeColor": "#5c5c5c",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "q1",
+   "x": 250,
+   "y": 150,
+   "width": 360,
+   "height": 130,
+   "backgroundColor": "#b2f2bb",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "t_q1",
+     "type": "text"
+    }
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "t_q1",
+   "x": 256,
+   "y": 156,
+   "width": 348,
+   "height": 118,
+   "text": "OK\nnothing to do",
+   "originalText": "OK\nnothing to do",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "q1",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "q2",
+   "x": 650,
+   "y": 150,
+   "width": 360,
+   "height": 130,
+   "backgroundColor": "#fff3bf",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "t_q2",
+     "type": "text"
+    }
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "t_q2",
+   "x": 656,
+   "y": 156,
+   "width": 348,
+   "height": 118,
+   "text": "Harmless drift (e.g. tag removed)\ndrift loop: notify / approve",
+   "originalText": "Harmless drift (e.g. tag removed)\ndrift loop: notify / approve",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "q2",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "q3",
+   "x": 250,
+   "y": 310,
+   "width": 360,
+   "height": 130,
+   "backgroundColor": "#ffd8a8",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "t_q3",
+     "type": "text"
+    }
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "t_q3",
+   "x": 256,
+   "y": 316,
+   "width": 348,
+   "height": 118,
+   "text": "The TEMPLATE is unsafe\n(slipped past review)\n-> blocked earlier by cfn-guard in CI",
+   "originalText": "The TEMPLATE is unsafe\n(slipped past review)\n-> blocked earlier by cfn-guard in CI",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "q3",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "q4",
+   "x": 650,
+   "y": 310,
+   "width": 360,
+   "height": 130,
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "t_q4",
+     "type": "text"
+    }
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "t_q4",
+   "x": 656,
+   "y": 316,
+   "width": 348,
+   "height": 118,
+   "text": "Console change made it unsafe\n(e.g. SSH opened)\n-> drift loop auto-reverts",
+   "originalText": "Console change made it unsafe\n(e.g. SSH opened)\n-> drift loop auto-reverts",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "q4",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "z7",
+   "x": 40,
+   "y": 480,
+   "width": 970,
+   "height": 260,
+   "backgroundColor": "#f8f9fa",
+   "fillStyle": "solid",
+   "strokeColor": "#adb5bd",
+   "strokeStyle": "dashed",
+   "strokeWidth": 1,
+   "roundness": {
+    "type": 3
+   },
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tx8",
+   "x": 56,
+   "y": 490,
+   "text": "Why a single writer?  Two thermostats in one room fight forever.",
+   "originalText": "Why a single writer?  Two thermostats in one room fight forever.",
+   "fontSize": 18,
+   "fontFamily": 1,
+   "strokeColor": "#5c5c5c",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "tA",
+   "x": 70,
+   "y": 540,
+   "width": 280,
+   "height": 90,
+   "backgroundColor": "#ffd8a8",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "t_tA",
+     "type": "text"
+    },
+    {
+     "id": "a9",
+     "type": "arrow"
+    },
+    {
+     "id": "a10",
+     "type": "arrow"
+    }
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "t_tA",
+   "x": 76,
+   "y": 546,
+   "width": 268,
+   "height": 78,
+   "text": "Config + SSM revokes SSH\n(target: 'safe')",
+   "originalText": "Config + SSM revokes SSH\n(target: 'safe')",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "tA",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "tB",
+   "x": 400,
+   "y": 540,
+   "width": 280,
+   "height": 90,
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "t_tB",
+     "type": "text"
+    },
+    {
+     "id": "a9",
+     "type": "arrow"
+    },
+    {
+     "id": "a10",
+     "type": "arrow"
+    },
+    {
+     "id": "a11",
+     "type": "arrow"
+    }
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "t_tB",
+   "x": 406,
+   "y": 546,
+   "width": 268,
+   "height": 78,
+   "text": "Drift loop restores template\n(target: 'what Git says')",
+   "originalText": "Drift loop restores template\n(target: 'what Git says')",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "tB",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "tC",
+   "x": 730,
+   "y": 540,
+   "width": 250,
+   "height": 90,
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "t_tC",
+     "type": "text"
+    },
+    {
+     "id": "a11",
+     "type": "arrow"
+    }
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "t_tC",
+   "x": 736,
+   "y": 546,
+   "width": 238,
+   "height": 78,
+   "text": "Template says SSH open?\n-> endless flip-flop",
+   "originalText": "Template says SSH open?\n-> endless flip-flop",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "tC",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "arrow",
+   "id": "a9",
+   "x": 350,
+   "y": 585.0,
+   "width": 50,
+   "height": 0.0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     0.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "startBinding": {
+    "elementId": "tA",
+    "fixedPoint": [
+     1,
+     0.5
+    ],
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "tB",
+    "fixedPoint": [
+     0,
+     0.5
+    ],
+    "focus": 0,
+    "gap": 4
+   },
+   "boundElements": [
+    {
+     "id": "t_a9",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t_a9",
+   "x": 350,
+   "y": 585.0,
+   "width": 100,
+   "height": 20,
+   "text": "creates drift",
+   "originalText": "creates drift",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "a9",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "arrow",
+   "id": "a10",
+   "x": 540.0,
+   "y": 630,
+   "width": 330.0,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0.0,
+     60
+    ],
+    [
+     -330.0,
+     60
+    ],
+    [
+     -330.0,
+     0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#c92a2a",
+   "startBinding": {
+    "elementId": "tB",
+    "fixedPoint": [
+     0.5,
+     1
+    ],
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "tA",
+    "fixedPoint": [
+     0.5,
+     1
+    ],
+    "focus": 0,
+    "gap": 4
+   },
+   "boundElements": [
+    {
+     "id": "t_a10",
+     "type": "text"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "t_a10",
+   "x": 540.0,
+   "y": 630,
+   "width": 100,
+   "height": 20,
+   "text": "violates rule again",
+   "originalText": "violates rule again",
+   "fontSize": 16,
+   "fontFamily": 1,
+   "strokeColor": "#c92a2a",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "a10",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "arrow",
+   "id": "a11",
+   "x": 680,
+   "y": 585.0,
+   "width": 50,
+   "height": 0.0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     50,
+     0.0
+    ]
+   ],
+   "endArrowhead": "arrow",
+   "strokeColor": "#1e1e1e",
+   "startBinding": {
+    "elementId": "tB",
+    "fixedPoint": [
+     1,
+     0.5
+    ],
+    "focus": 0,
+    "gap": 4
+   },
+   "endBinding": {
+    "elementId": "tC",
+    "fixedPoint": [
+     0,
+     0.5
+    ],
+    "focus": 0,
+    "gap": 4
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "rule1",
+   "x": 1060,
+   "y": 150,
+   "width": 330,
+   "height": 140,
+   "backgroundColor": "#a5d8ff",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "t_rule1",
+     "type": "text"
+    }
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "t_rule1",
+   "x": 1066,
+   "y": 156,
+   "width": 318,
+   "height": 128,
+   "text": "RULE\nresource owned by a governed\nstack -> drift loop writes;\nConfig only records (DEFERRED)",
+   "originalText": "RULE\nresource owned by a governed\nstack -> drift loop writes;\nConfig only records (DEFERRED)",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "rule1",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "rule2",
+   "x": 1060,
+   "y": 320,
+   "width": 330,
+   "height": 120,
+   "backgroundColor": "#ffd8a8",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "t_rule2",
+     "type": "text"
+    }
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "t_rule2",
+   "x": 1066,
+   "y": 326,
+   "width": 318,
+   "height": 108,
+   "text": "RULE\nresource in NO stack (click-ops)\n-> Config + SSM runbook writes",
+   "originalText": "RULE\nresource in NO stack (click-ops)\n-> Config + SSM runbook writes",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "rule2",
+   "autoResize": true,
+   "lineHeight": 1.25
+  },
+  {
+   "type": "rectangle",
+   "id": "rule3",
+   "x": 1060,
+   "y": 470,
+   "width": 330,
+   "height": 120,
+   "backgroundColor": "#ffc9c9",
+   "fillStyle": "solid",
+   "strokeColor": "#1e1e1e",
+   "boundElements": [
+    {
+     "id": "t_rule3",
+     "type": "text"
+    }
+   ],
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "t_rule3",
+   "x": 1066,
+   "y": 476,
+   "width": 318,
+   "height": 108,
+   "text": "Safety net for both:\ncircuit breaker escalates\nany fight to a human",
+   "originalText": "Safety net for both:\ncircuit breaker escalates\nany fight to a human",
+   "fontSize": 15,
+   "fontFamily": 1,
+   "strokeColor": "#1e1e1e",
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "containerId": "rule3",
+   "autoResize": true,
+   "lineHeight": 1.25
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff"
+ },
+ "files": {}
+}

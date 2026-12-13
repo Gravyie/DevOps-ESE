@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="800" font-family="Virgil, Excalifont, Comic Sans MS, Chalkboard SE, cursive"><rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="m" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8" fill="none" stroke="#1e1e1e"/></marker></defs>
+<text x="40" y="47.0" font-size="30" fill="#1e1e1e" text-anchor="start">Two questions, one writer per resource</text>
+<text x="40" y="76.2" font-size="18" fill="#5c5c5c" text-anchor="start">Drift: does live match Git?   Compliance: is live safe?   They are different, and both are needed.</text>
+<text x="330" y="136.2" font-size="18" fill="#5c5c5c" text-anchor="start">Live matches Git</text>
+<text x="720" y="136.2" font-size="18" fill="#5c5c5c" text-anchor="start">Live differs from Git (drift)</text>
+<text x="60" y="216.2" font-size="18" fill="#5c5c5c" text-anchor="start">Compliant</text>
+<text x="40" y="376.2" font-size="18" fill="#5c5c5c" text-anchor="start">Non-compliant</text>
+<rect x="250" y="150" width="360" height="130" rx="10" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="430.0" y="209.4" font-size="16" fill="#1e1e1e" text-anchor="middle">OK</text>
+<text x="430.0" y="229.4" font-size="16" fill="#1e1e1e" text-anchor="middle">nothing to do</text>
+<rect x="650" y="150" width="360" height="130" rx="10" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="830.0" y="209.75" font-size="15" fill="#1e1e1e" text-anchor="middle">Harmless drift (e.g. tag removed)</text>
+<text x="830.0" y="228.5" font-size="15" fill="#1e1e1e" text-anchor="middle">drift loop: notify / approve</text>
+<rect x="250" y="310" width="360" height="130" rx="10" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="430.0" y="360.375" font-size="15" fill="#1e1e1e" text-anchor="middle">The TEMPLATE is unsafe</text>
+<text x="430.0" y="379.125" font-size="15" fill="#1e1e1e" text-anchor="middle">(slipped past review)</text>
+<text x="430.0" y="397.875" font-size="15" fill="#1e1e1e" text-anchor="middle">-&gt; blocked earlier by cfn-guard in CI</text>
+<rect x="650" y="310" width="360" height="130" rx="10" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2"/>
+<text x="830.0" y="360.375" font-size="15" fill="#1e1e1e" text-anchor="middle">Console change made it unsafe</text>
+<text x="830.0" y="379.125" font-size="15" fill="#1e1e1e" text-anchor="middle">(e.g. SSH opened)</text>
+<text x="830.0" y="397.875" font-size="15" fill="#1e1e1e" text-anchor="middle">-&gt; drift loop auto-reverts</text>
+<rect x="40" y="480" width="970" height="260" rx="10" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="56" y="506.2" font-size="18" fill="#5c5c5c" text-anchor="start">Why a single writer?  Two thermostats in one room fight forever.</text>
+<rect x="70" y="540" width="280" height="90" rx="10" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="210.0" y="579.75" font-size="15" fill="#1e1e1e" text-anchor="middle">Config + SSM revokes SSH</text>
+<text x="210.0" y="598.5" font-size="15" fill="#1e1e1e" text-anchor="middle">(target: &#x27;safe&#x27;)</text>
+<rect x="400" y="540" width="280" height="90" rx="10" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="540.0" y="579.75" font-size="15" fill="#1e1e1e" text-anchor="middle">Drift loop restores template</text>
+<text x="540.0" y="598.5" font-size="15" fill="#1e1e1e" text-anchor="middle">(target: &#x27;what Git says&#x27;)</text>
+<rect x="730" y="540" width="250" height="90" rx="10" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2"/>
+<text x="855.0" y="579.75" font-size="15" fill="#1e1e1e" text-anchor="middle">Template says SSH open?</text>
+<text x="855.0" y="598.5" font-size="15" fill="#1e1e1e" text-anchor="middle">-&gt; endless flip-flop</text>
+<polyline points="350,585.0 400,585.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#m)"/>
+<rect x="317.8" y="573.4" width="114.4" height="20.0" fill="#fff"/>
+<text x="375.0" y="589.4" font-size="16" fill="#1e1e1e" text-anchor="middle">creates drift</text>
+<polyline points="540.0,630 540.0,690 210.0,690 210.0,630" fill="none" stroke="#c92a2a" stroke-width="2" marker-end="url(#m)"/>
+<rect x="126.39999999999999" y="678.4" width="167.20000000000002" height="20.0" fill="#fff"/>
+<text x="210.0" y="694.4" font-size="16" fill="#c92a2a" text-anchor="middle">violates rule again</text>
+<polyline points="680,585.0 730,585.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#m)"/>
+<rect x="1060" y="150" width="330" height="140" rx="10" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1225.0" y="196.0" font-size="15" fill="#1e1e1e" text-anchor="middle">RULE</text>
+<text x="1225.0" y="214.75" font-size="15" fill="#1e1e1e" text-anchor="middle">resource owned by a governed</text>
+<text x="1225.0" y="233.5" font-size="15" fill="#1e1e1e" text-anchor="middle">stack -&gt; drift loop writes;</text>
+<text x="1225.0" y="252.25" font-size="15" fill="#1e1e1e" text-anchor="middle">Config only records (DEFERRED)</text>
+<rect x="1060" y="320" width="330" height="120" rx="10" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1225.0" y="365.375" font-size="15" fill="#1e1e1e" text-anchor="middle">RULE</text>
+<text x="1225.0" y="384.125" font-size="15" fill="#1e1e1e" text-anchor="middle">resource in NO stack (click-ops)</text>
+<text x="1225.0" y="402.875" font-size="15" fill="#1e1e1e" text-anchor="middle">-&gt; Config + SSM runbook writes</text>
+<rect x="1060" y="470" width="330" height="120" rx="10" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1225.0" y="515.375" font-size="15" fill="#1e1e1e" text-anchor="middle">Safety net for both:</text>
+<text x="1225.0" y="534.125" font-size="15" fill="#1e1e1e" text-anchor="middle">circuit breaker escalates</text>
+<text x="1225.0" y="552.875" font-size="15" fill="#1e1e1e" text-anchor="middle">any fight to a human</text>
+</svg>
