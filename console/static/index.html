@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>plumb · drift & compliance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0v6' stroke='%2314110F' stroke-width='2'/%3E%3Crect x='8' y='6' width='8' height='3' rx='1' fill='%2314110F'/%3E%3Cpath d='M7 10h10l-5 13z' fill='%23FF4D00'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div id="demo-banner" class="demo-banner" hidden>
+    <span class="mono">DEMO DATA</span> Simulated incidents, no AWS calls. Run <code>make console</code> for the live system.
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <svg class="bob" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 0v6" stroke="currentColor" stroke-width="1.6"/>
+        <rect x="8" y="6" width="8" height="3" rx="1" fill="currentColor"/>
+        <path d="M7 10h10l-5 13z" fill="var(--orange)"/>
+      </svg>
+      <span class="word">plumb</span>
+      <span class="ctx mono" id="ctx">connecting…</span>
+    </div>
+    <div class="top-r">
+      <span class="live mono"><i></i><span id="ago">live</span></span>
+      <div class="seg" id="mode" role="radiogroup" aria-label="Operating mode">
+        <button data-m="enforce" role="radio">Enforce</button>
+        <button data-m="dry-run" role="radio">Dry-run</button>
+      </div>
+      <button class="btn ghost" id="scan" title="Run a full drift scan of every governed stack">Run full scan</button>
+      <button class="btn ink" id="simulate" hidden title="Demo: simulate a console change flowing through the loop">Simulate console change</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="state">
+        <p class="eyebrow mono">Declared state vs live state</p>
+        <h1 class="display" id="headline">Checking…</h1>
+        <p class="sub" id="subline">&nbsp;</p>
+        <div class="spark" id="spark" aria-label="Detections over the last 24 hours"></div>
+        <div class="spark-axis mono"><span>24h ago</span><span>detections / hour</span><span>now</span></div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </section>
+
+    <section class="loop card" aria-label="Control loop">
+      <div class="loop-head">
+        <h2>Control loop <span class="muted">· last 24h</span></h2>
+        <p class="muted small">Every action is checked afterwards by detecting drift again. Plumb reports success only when CloudFormation says <span class="mono">IN_SYNC</span>.</p>
+      </div>
+      <ol class="stages" id="stages"></ol>
+    </section>
+
+    <section class="grid">
+      <div class="card incidents">
+        <div class="card-head">
+          <h2>Incidents</h2>
+          <div class="chips" id="filters">
+            <button data-f="all" class="on">All</button>
+            <button data-f="open">Open</button>
+            <button data-f="human">Needs a human</button>
+            <button data-f="resolved">Restored</button>
+          </div>
+        </div>
+        <table class="tbl">
+          <thead><tr><th></th><th>When</th><th>What changed</th><th>Who</th><th>Status</th><th class="r">Restored in</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+        </table>
+      </div>
+
+      <aside class="side">
+        <div class="card">
+          <div class="card-head"><h2>Governed stacks</h2><span class="muted small mono" id="scan-at"></span></div>
+          <div id="stacks"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Config rules</h2><span class="muted small">live compliance</span></div>
+          <ul class="rules" id="rules"></ul>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Exemptions</h2><span class="muted small">auto-expire</span></div>
+          <ul class="rules" id="exempts"></ul>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="foot mono">
+      <span>plumb · sense → decide → act → verify</span>
+      <a id="dash" target="_blank" rel="noopener" hidden>CloudWatch dashboard ↗</a>
+    </footer>
+  </main>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" tabindex="-1">
+    <div class="drawer-in" id="detail"></div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

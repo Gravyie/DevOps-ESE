@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="968.0" font-family="Virgil, Excalifont, Comic Sans MS, Chalkboard SE, cursive"><rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="m" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8" fill="none" stroke="#1e1e1e"/></marker></defs>
+<text x="40" y="47.0" font-size="30" fill="#1e1e1e" text-anchor="start">The control loop: sense -&gt; decide -&gt; act -&gt; verify</text>
+<text x="40" y="76.2" font-size="18" fill="#5c5c5c" text-anchor="start">Like a thermostat: measure, compare with the set point (Git), correct, measure again.</text>
+<rect x="60" y="140" width="240" height="110" rx="10" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="180.0" y="180.375" font-size="15" fill="#1e1e1e" text-anchor="middle">SENSE</text>
+<text x="180.0" y="199.125" font-size="15" fill="#1e1e1e" text-anchor="middle">CloudTrail event (minutes)</text>
+<text x="180.0" y="217.875" font-size="15" fill="#1e1e1e" text-anchor="middle">scheduled scan (safety net)</text>
+<rect x="360" y="140" width="200" height="110" rx="10" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<text x="460.0" y="180.375" font-size="15" fill="#1e1e1e" text-anchor="middle">LOCK resource</text>
+<text x="460.0" y="199.125" font-size="15" fill="#1e1e1e" text-anchor="middle">(DynamoDB conditional</text>
+<text x="460.0" y="217.875" font-size="15" fill="#1e1e1e" text-anchor="middle">put, TTL 120s)</text>
+<rect x="620" y="140" width="240" height="110" rx="10" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="740.0" y="180.375" font-size="15" fill="#1e1e1e" text-anchor="middle">DETECT</text>
+<text x="740.0" y="199.125" font-size="15" fill="#1e1e1e" text-anchor="middle">detect_stack_resource_drift</text>
+<text x="740.0" y="217.875" font-size="15" fill="#1e1e1e" text-anchor="middle">expected vs actual props</text>
+<polygon points="1050.0,125 1190,195.0 1050.0,265 910,195.0" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1050.0" y="180.375" font-size="15" fill="#1e1e1e" text-anchor="middle">IN_SYNC?</text>
+<text x="1050.0" y="199.125" font-size="15" fill="#1e1e1e" text-anchor="middle">no incident</text>
+<text x="1050.0" y="217.875" font-size="15" fill="#1e1e1e" text-anchor="middle">(or close the open one)</text>
+<polyline points="300,195.0 360,195.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="560,195.0 620,195.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="860,195.0 910,195.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#m)"/>
+<rect x="620" y="320" width="240" height="110" rx="10" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="740.0" y="360.375" font-size="15" fill="#1e1e1e" text-anchor="middle">DECIDE</text>
+<text x="740.0" y="379.125" font-size="15" fill="#1e1e1e" text-anchor="middle">remediation_policy.json</text>
+<text x="740.0" y="397.875" font-size="15" fill="#1e1e1e" text-anchor="middle">most severe rule wins</text>
+<polyline points="740.0,250 740.0,320" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#m)"/>
+<rect x="704.8" y="273.4" width="70.4" height="20.0" fill="#fff"/>
+<text x="740.0" y="289.4" font-size="16" fill="#1e1e1e" text-anchor="middle">MODIFIED</text>
+<rect x="60" y="500" width="220" height="90" rx="10" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<text x="170.0" y="539.75" font-size="15" fill="#1e1e1e" text-anchor="middle">exemption active?</text>
+<text x="170.0" y="558.5" font-size="15" fill="#1e1e1e" text-anchor="middle">-&gt; EXEMPT</text>
+<rect x="310" y="500" width="220" height="90" rx="10" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2"/>
+<text x="420.0" y="539.75" font-size="15" fill="#1e1e1e" text-anchor="middle">dry-run mode?</text>
+<text x="420.0" y="558.5" font-size="15" fill="#1e1e1e" text-anchor="middle">-&gt; DRY_RUN (record only)</text>
+<rect x="560" y="500" width="220" height="90" rx="10" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="670.0" y="539.75" font-size="15" fill="#1e1e1e" text-anchor="middle">action = approve</text>
+<text x="670.0" y="558.5" font-size="15" fill="#1e1e1e" text-anchor="middle">-&gt; AWAITING_APPROVAL</text>
+<rect x="810" y="500" width="220" height="90" rx="10" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="920.0" y="539.75" font-size="15" fill="#1e1e1e" text-anchor="middle">action = notify</text>
+<text x="920.0" y="558.5" font-size="15" fill="#1e1e1e" text-anchor="middle">-&gt; NOTIFIED (fix in Git)</text>
+<rect x="1060" y="500" width="240" height="90" rx="10" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1180.0" y="539.75" font-size="15" fill="#1e1e1e" text-anchor="middle">&gt; 3 reverts / 10 min?</text>
+<text x="1180.0" y="558.5" font-size="15" fill="#1e1e1e" text-anchor="middle">-&gt; ESCALATED (stop fighting)</text>
+<polyline points="740.0,430 170.0,500" fill="none" stroke="#5c5c5c" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="740.0,430 420.0,500" fill="none" stroke="#5c5c5c" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="740.0,430 670.0,500" fill="none" stroke="#5c5c5c" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="740.0,430 920.0,500" fill="none" stroke="#5c5c5c" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="740.0,430 1180.0,500" fill="none" stroke="#5c5c5c" stroke-width="2" marker-end="url(#m)"/>
+<rect x="560" y="680" width="260" height="100" rx="10" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="690.0" y="715.375" font-size="15" fill="#1e1e1e" text-anchor="middle">ACT</text>
+<text x="690.0" y="734.125" font-size="15" fill="#1e1e1e" text-anchor="middle">targeted revert (EC2/S3/SSM)</text>
+<text x="690.0" y="752.875" font-size="15" fill="#1e1e1e" text-anchor="middle">else Cloud Control JSON Patch</text>
+<rect x="900" y="680" width="260" height="100" rx="10" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1030.0" y="715.375" font-size="15" fill="#1e1e1e" text-anchor="middle">VERIFY</text>
+<text x="1030.0" y="734.125" font-size="15" fill="#1e1e1e" text-anchor="middle">re-detect drift</text>
+<text x="1030.0" y="752.875" font-size="15" fill="#1e1e1e" text-anchor="middle">IN_SYNC -&gt; RESOLVED + MTTR</text>
+<rect x="1220" y="680" width="180" height="100" rx="10" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1310.0" y="715.375" font-size="15" fill="#1e1e1e" text-anchor="middle">2 rounds, still</text>
+<text x="1310.0" y="734.125" font-size="15" fill="#1e1e1e" text-anchor="middle">drifted -&gt; FAILED</text>
+<text x="1310.0" y="752.875" font-size="15" fill="#1e1e1e" text-anchor="middle">(alarm)</text>
+<polyline points="670.0,590 690.0,680" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#m)"/>
+<rect x="606.85" y="624.85" width="146.3" height="17.5" fill="#fff"/>
+<text x="680.0" y="638.85" font-size="14" fill="#1e1e1e" text-anchor="middle">human clicks Revert</text>
+<polyline points="820,730.0 900,730.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="1160,730.0 1220,730.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#m)"/>
+<rect x="1181.2" y="718.4" width="17.6" height="20.0" fill="#fff"/>
+<text x="1190.0" y="734.4" font-size="16" fill="#1e1e1e" text-anchor="middle">no</text>
+<polyline points="1030.0,780 1030.0,820 690.0,820 690.0,780" fill="none" stroke="#5c5c5c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m)"/>
+<rect x="615.2" y="808.4" width="149.60000000000002" height="20.0" fill="#fff"/>
+<text x="690.0" y="824.4" font-size="16" fill="#5c5c5c" text-anchor="middle">retry once (race)</text>
+<polyline points="620,375.0 36,375.0 36,730.0 560,730.0" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#m)"/>
+<text x="50" y="354.4" font-size="16" fill="#e8590c" text-anchor="start">auto_revert (critical / high): straight to ACT</text>
+<text x="60" y="874.4" font-size="16" fill="#5c5c5c" text-anchor="start">Every step writes a timeline entry to the ledger (the audit trail). Detect-&gt;incident time = MTTD; change-&gt;IN_SYNC time = MTTR.</text>
+<text x="60" y="902.4" font-size="16" fill="#5c5c5c" text-anchor="start">Loop guard: API calls made by Plumb&#x27;s own roles and by CloudFormation are ignored, so a fix never triggers another detection.</text>
+</svg>

@@ -1,0 +1,20 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  NEGATIVE TEST FIXTURE. CI asserts that cfn-guard REJECTS this template.
+  It declares SSH open to the internet, a public bucket and no owner tags.
+  Proves the shift-left gate actually blocks bad code before it ships.
+Resources:
+  WideOpenSg:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: bad
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 22, ToPort: 22, CidrIp: 0.0.0.0/0 }
+  LeakyBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: false
+        BlockPublicPolicy: false
+        IgnorePublicAcls: false
+        RestrictPublicBuckets: false

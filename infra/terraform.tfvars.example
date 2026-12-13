@@ -1,0 +1,9 @@
+# cp terraform.tfvars.example terraform.tfvars   (terraform.tfvars is git-ignored)
+region             = "ap-south-1"
+notification_email = "" # your email, to receive SNS alerts (confirm the subscription mail)
+initial_mode       = "enforce"
+
+# Set these to false if your account already has one (one per region/account):
+create_config_recorder      = true
+create_trail                = true
+create_github_oidc_provider = true

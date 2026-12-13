@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1000.0" font-family="Virgil, Excalifont, Comic Sans MS, Chalkboard SE, cursive"><rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="m" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8" fill="none" stroke="#1e1e1e"/></marker></defs>
+<text x="40" y="48.8" font-size="32" fill="#1e1e1e" text-anchor="start">Plumb: system architecture</text>
+<text x="40" y="78.2" font-size="18" fill="#5c5c5c" text-anchor="start">Git is the declared state. AWS is the live state. Plumb closes the gap and records everything.</text>
+<rect x="30" y="120" width="330" height="550" rx="10" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="46" y="146.2" font-size="18" fill="#5c5c5c" text-anchor="start">Change sources</text>
+<rect x="60" y="170" width="270" height="90" rx="10" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="195.0" y="209.4" font-size="16" fill="#1e1e1e" text-anchor="middle">Git: workload/payments-api.yaml</text>
+<text x="195.0" y="229.4" font-size="16" fill="#1e1e1e" text-anchor="middle">(the declared state)</text>
+<rect x="60" y="300" width="270" height="100" rx="10" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="195.0" y="326.0" font-size="15" fill="#1e1e1e" text-anchor="middle">GitHub Actions</text>
+<text x="195.0" y="344.75" font-size="15" fill="#1e1e1e" text-anchor="middle">CI: lint · cfn-guard · tests</text>
+<text x="195.0" y="363.5" font-size="15" fill="#1e1e1e" text-anchor="middle">CD: change set via OIDC</text>
+<text x="195.0" y="382.25" font-size="15" fill="#1e1e1e" text-anchor="middle">(no stored keys)</text>
+<rect x="60" y="470" width="270" height="90" rx="10" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2"/>
+<text x="195.0" y="509.4" font-size="16" fill="#1e1e1e" text-anchor="middle">Engineer in console / CLI</text>
+<text x="195.0" y="529.4" font-size="16" fill="#1e1e1e" text-anchor="middle">= the drift source</text>
+<polyline points="195.0,260 195.0,300" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#m)"/>
+<rect x="155.4" y="268.4" width="79.2" height="20.0" fill="#fff"/>
+<text x="195.0" y="284.4" font-size="16" fill="#1e1e1e" text-anchor="middle">PR merged</text>
+<rect x="400" y="120" width="470" height="550" rx="10" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="416" y="146.2" font-size="18" fill="#5c5c5c" text-anchor="start">AWS: governed workload + sensors</text>
+<rect x="430" y="170" width="410" height="90" rx="10" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="635.0" y="209.4" font-size="16" fill="#1e1e1e" text-anchor="middle">CloudFormation stack: payments-api</text>
+<text x="635.0" y="229.4" font-size="16" fill="#1e1e1e" text-anchor="middle">VPC · SecurityGroup · S3 bucket · SSM param</text>
+<rect x="430" y="320" width="190" height="80" rx="10" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="525.0" y="354.4" font-size="16" fill="#1e1e1e" text-anchor="middle">CloudTrail</text>
+<text x="525.0" y="374.4" font-size="16" fill="#1e1e1e" text-anchor="middle">(who changed what)</text>
+<rect x="650" y="320" width="190" height="80" rx="10" fill="#ffd8a8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="745.0" y="354.4" font-size="16" fill="#1e1e1e" text-anchor="middle">AWS Config</text>
+<text x="745.0" y="374.4" font-size="16" fill="#1e1e1e" text-anchor="middle">4 managed rules</text>
+<rect x="430" y="450" width="410" height="80" rx="10" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="635.0" y="484.4" font-size="16" fill="#1e1e1e" text-anchor="middle">Amazon EventBridge</text>
+<text x="635.0" y="504.4" font-size="16" fill="#1e1e1e" text-anchor="middle">API-call rule · compliance rule · 6h scan</text>
+<rect x="430" y="570" width="410" height="70" rx="10" fill="#e9ecef" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="635.0" y="599.75" font-size="15" fill="#1e1e1e" text-anchor="middle">Click-ops resources (in no stack)</text>
+<text x="635.0" y="618.5" font-size="15" fill="#1e1e1e" text-anchor="middle">e.g. a hand-made security group</text>
+<polyline points="330,350.0 375,350.0 375,197.0 430,197.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="330,515.0 392,515.0 392,237.0 430,237.5" fill="none" stroke="#c92a2a" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="524.3,260 525.0,320" fill="none" stroke="#5c5c5c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m)"/>
+<polyline points="745.7,260 745.0,320" fill="none" stroke="#5c5c5c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m)"/>
+<polyline points="525.0,400 524.3,450" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="745.0,400 745.7,450" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#m)"/>
+<rect x="910" y="120" width="480" height="550" rx="10" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="926" y="146.2" font-size="18" fill="#5c5c5c" text-anchor="start">Plumb responders (Lambda, Python)</text>
+<rect x="940" y="170" width="420" height="130" rx="10" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1150.0" y="211.0" font-size="15" fill="#1e1e1e" text-anchor="middle">Drift responder</text>
+<text x="1150.0" y="229.75" font-size="15" fill="#1e1e1e" text-anchor="middle">1 lock  2 detect drift (per resource)</text>
+<text x="1150.0" y="248.5" font-size="15" fill="#1e1e1e" text-anchor="middle">3 policy  4 guards: exempt / dry-run / breaker</text>
+<text x="1150.0" y="267.25" font-size="15" fill="#1e1e1e" text-anchor="middle">5 targeted revert  6 VERIFY = re-detect</text>
+<rect x="940" y="340" width="420" height="100" rx="10" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1150.0" y="375.375" font-size="15" fill="#1e1e1e" text-anchor="middle">Compliance responder</text>
+<text x="1150.0" y="394.125" font-size="15" fill="#1e1e1e" text-anchor="middle">stack-owned -&gt; defer to drift loop</text>
+<text x="1150.0" y="412.875" font-size="15" fill="#1e1e1e" text-anchor="middle">click-ops -&gt; SSM Automation runbook</text>
+<rect x="940" y="480" width="200" height="80" rx="10" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1040.0" y="514.75" font-size="15" fill="#1e1e1e" text-anchor="middle">SSM Automation</text>
+<text x="1040.0" y="533.5" font-size="15" fill="#1e1e1e" text-anchor="middle">AWS-owned runbooks</text>
+<rect x="1160" y="480" width="200" height="80" rx="10" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1260.0" y="514.75" font-size="15" fill="#1e1e1e" text-anchor="middle">remediation_policy.json</text>
+<text x="1260.0" y="533.5" font-size="15" fill="#1e1e1e" text-anchor="middle">(policy as data)</text>
+<polyline points="840,474.0 885,474.0 885,235.0 940,235.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="840,506.0 900,506.0 900,390.0 940,390.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="1040.8,440 1040.0,480" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#m)"/>
+<polyline points="1150.0,170 1150.0,100 635.0,100 635.0,170" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#m)"/>
+<rect x="379.79999999999995" y="88.4" width="510.40000000000003" height="20.0" fill="#fff"/>
+<text x="635.0" y="104.4" font-size="16" fill="#e8590c" text-anchor="middle">DetectStackResourceDrift  ·  targeted revert  ·  re-detect</text>
+<polyline points="1040.0,560 1040.0,605 840.0,605.0" fill="none" stroke="#5c5c5c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m)"/>
+<rect x="982.8" y="593.4" width="114.4" height="20.0" fill="#fff"/>
+<text x="1040.0" y="609.4" font-size="16" fill="#5c5c5c" text-anchor="middle">runbook fixes</text>
+<rect x="30" y="710" width="1360" height="190" rx="10" fill="#f8f9fa" stroke="#adb5bd" stroke-width="1" stroke-dasharray="6 5"/>
+<text x="46" y="736.2" font-size="18" fill="#5c5c5c" text-anchor="start">Record · observe · operate</text>
+<rect x="60" y="760" width="300" height="110" rx="10" fill="#c3fae8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="210.0" y="800.375" font-size="15" fill="#1e1e1e" text-anchor="middle">DynamoDB ledger</text>
+<text x="210.0" y="819.125" font-size="15" fill="#1e1e1e" text-anchor="middle">incidents · timeline · locks</text>
+<text x="210.0" y="837.875" font-size="15" fill="#1e1e1e" text-anchor="middle">circuit breaker · exemptions</text>
+<rect x="400" y="760" width="230" height="110" rx="10" fill="#c3fae8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="515.0" y="809.4" font-size="16" fill="#1e1e1e" text-anchor="middle">SNS alerts</text>
+<text x="515.0" y="829.4" font-size="16" fill="#1e1e1e" text-anchor="middle">(email)</text>
+<rect x="670" y="760" width="320" height="110" rx="10" fill="#c3fae8" stroke="#1e1e1e" stroke-width="2"/>
+<text x="830.0" y="800.375" font-size="15" fill="#1e1e1e" text-anchor="middle">CloudWatch</text>
+<text x="830.0" y="819.125" font-size="15" fill="#1e1e1e" text-anchor="middle">EMF metrics: MTTD, MTTR</text>
+<text x="830.0" y="837.875" font-size="15" fill="#1e1e1e" text-anchor="middle">dashboard + 3 alarms</text>
+<rect x="1030" y="760" width="330" height="110" rx="10" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/>
+<text x="1195.0" y="792.6" font-size="14" fill="#1e1e1e" text-anchor="middle">Plumb console (local)</text>
+<text x="1195.0" y="810.1" font-size="14" fill="#1e1e1e" text-anchor="middle">review · revert · accept · exempt</text>
+<text x="1195.0" y="827.6" font-size="14" fill="#1e1e1e" text-anchor="middle">all actions go through the</text>
+<text x="1195.0" y="845.1" font-size="14" fill="#1e1e1e" text-anchor="middle">drift responder (single writer)</text>
+<polyline points="1001.2,670 1000.0,690 210.0,690 210.0,760" fill="none" stroke="#5c5c5c" stroke-width="2" marker-end="url(#m)"/>
+<rect x="3.1999999999999886" y="678.4" width="413.6" height="20.0" fill="#fff"/>
+<text x="210.0" y="694.4" font-size="16" fill="#5c5c5c" text-anchor="middle">every step: ledger timeline · EMF metrics · SNS</text>
+<polyline points="670,815.0 630,815.0" fill="none" stroke="#1e1e1e" stroke-width="2" marker-end="url(#m)"/>
+<rect x="628.0" y="803.4" width="44.0" height="20.0" fill="#fff"/>
+<text x="650.0" y="819.4" font-size="16" fill="#1e1e1e" text-anchor="middle">alarm</text>
+<polyline points="1360,815.0 1420,815.0 1420,235.0 1360,235.0" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#m)"/>
+<rect x="1393.6" y="223.4" width="52.800000000000004" height="20.0" fill="#fff"/>
+<text x="1420" y="239.4" font-size="16" fill="#e8590c" text-anchor="middle">invoke</text>
+<text x="40" y="934.4" font-size="16" fill="#5c5c5c" text-anchor="start">Everything above is created by Terraform (infra/) and removed by one `make down`. Cost while idle: about $0. No compute runs unless something changes.</text>
+</svg>

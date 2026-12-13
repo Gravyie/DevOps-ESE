@@ -1,0 +1,63 @@
+name: ci
+# The gate. Runs on every push and PR. Needs no AWS credentials and costs nothing.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }   # same runtime as the Lambda
+      - run: pip install pytest boto3
+      - run: python -m pytest -q tests
+
+  infrastructure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: terraform fmt
+        run: terraform -chdir=infra fmt -check -recursive
+      - name: terraform validate
+        run: terraform -chdir=infra init -backend=false -input=false && terraform -chdir=infra validate
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: cfn-lint
+        run: pip install cfn-lint && cfn-lint workload/payments-api.yaml
+
+  policy-as-code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install cfn-guard (pinned release, authenticated download)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download 3.4.0 -R aws-cloudformation/cloudformation-guard -p 'cfn-guard-v3-x86_64-ubuntu-latest.tar.gz' -O guard.tgz
+          mkdir -p "$HOME/.guard/bin" guard && tar xzf guard.tgz -C guard && find guard -type f -name cfn-guard -exec mv {} "$HOME/.guard/bin/" \;
+          echo "$HOME/.guard/bin" >> "$GITHUB_PATH" && "$HOME/.guard/bin/cfn-guard" --version
+      - name: workload template passes policy
+        run: cfn-guard validate -r policies/workload.guard -d workload/payments-api.yaml --show-summary all
+      - name: the gate actually blocks bad code (negative test)
+        run: |
+          if cfn-guard validate -r policies/workload.guard -d workload/examples/bad-open-ssh.yaml; then
+            echo "::error::bad-open-ssh.yaml PASSED the policy, so the gate is broken"; exit 1
+          fi
+          echo "bad template correctly rejected"
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: no hard-coded AWS keys anywhere in history
+        run: |
+          if git log -p --all | grep -E '(AKIA|ASIA)[0-9A-Z]{16}'; then
+            echo "::error::AWS access key found in git history"; exit 1
+          fi
+          echo "no AWS access keys in $(git rev-list --all --count) commits"

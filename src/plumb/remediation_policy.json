@@ -1,0 +1,65 @@
+{
+  "_comment": "Policy as data: what Plumb does about drift on each property. Changing behaviour means changing this file in a reviewed PR, not the code. The most severe matching rule wins.",
+  "rules": [
+    {
+      "id": "net.ingress",
+      "resource_type": "AWS::EC2::SecurityGroup",
+      "property": "SecurityGroupIngress",
+      "severity": "critical",
+      "action": "auto_revert",
+      "why": "Network exposure. An unplanned open port is exploitable within minutes, and there is no good reason for a console change here."
+    },
+    {
+      "id": "net.egress",
+      "resource_type": "AWS::EC2::SecurityGroup",
+      "property": "SecurityGroupEgress",
+      "severity": "high",
+      "action": "auto_revert",
+      "why": "Egress changes can enable data exfiltration."
+    },
+    {
+      "id": "s3.public-access",
+      "resource_type": "AWS::S3::Bucket",
+      "property": "PublicAccessBlockConfiguration",
+      "severity": "critical",
+      "action": "auto_revert",
+      "why": "A bucket that can be made public is the most common cloud data leak."
+    },
+    {
+      "id": "s3.versioning",
+      "resource_type": "AWS::S3::Bucket",
+      "property": "VersioningConfiguration",
+      "severity": "high",
+      "action": "auto_revert",
+      "why": "Without versioning, release artifacts cannot be recovered after an overwrite or delete."
+    },
+    {
+      "id": "config.runtime-value",
+      "resource_type": "AWS::SSM::Parameter",
+      "property": "Value",
+      "severity": "medium",
+      "action": "approve",
+      "why": "Runtime config may have been hot-fixed on purpose during an incident. Reverting blindly could restart the outage, so a human decides: revert, or commit the new value to Git."
+    },
+    {
+      "id": "hygiene.tags",
+      "resource_type": "*",
+      "property": "Tags",
+      "severity": "low",
+      "action": "notify",
+      "why": "Ownership/cost tags matter for billing and on-call, but are not a security risk. Notify the owner."
+    }
+  ],
+  "default": {
+    "id": "default",
+    "severity": "medium",
+    "action": "approve",
+    "why": "This property has no rule yet. Safe default: a human decides."
+  },
+  "deleted": {
+    "id": "resource.deleted",
+    "severity": "high",
+    "action": "notify",
+    "why": "The resource was deleted outside CloudFormation. It cannot be patched back in place; redeploy the stack from Git to recreate it."
+  }
+}

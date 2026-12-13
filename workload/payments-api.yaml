@@ -1,0 +1,93 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  payments-api — the sample workload that Plumb governs. This file in Git is the
+  declared state. Any console change to these resources is drift, and Plumb
+  detects it and reverts it. Contains no compute, so it costs nothing to run.
+
+Parameters:
+  Owner:
+    Type: String
+    Default: team-payments
+  CostCenter:
+    Type: String
+    Default: cc-1042
+
+Resources:
+  Vpc:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.42.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - { Key: Name, Value: !Sub "${AWS::StackName}-vpc" }
+        - { Key: owner, Value: !Ref Owner }
+        - { Key: cost-center, Value: !Ref CostCenter }
+        - { Key: "plumb:governed", Value: "true" }
+
+  # Declared network surface: HTTPS from anywhere, nothing else.
+  # Port 22 open to the world is exactly the drift Plumb exists to catch.
+  ApiSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: payments-api ingress (HTTPS only)
+      VpcId: !Ref Vpc
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+          Description: public HTTPS
+      Tags:
+        - { Key: Name, Value: !Sub "${AWS::StackName}-api-sg" }
+        - { Key: owner, Value: !Ref Owner }
+        - { Key: cost-center, Value: !Ref CostCenter }
+        - { Key: "plumb:governed", Value: "true" }
+
+  # Release artifacts: private, versioned, encrypted.
+  ArtifactBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      BucketName: !Sub "${AWS::StackName}-artifacts-${AWS::AccountId}-${AWS::Region}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      VersioningConfiguration:
+        Status: Enabled
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      Tags:
+        - { Key: owner, Value: !Ref Owner }
+        - { Key: cost-center, Value: !Ref CostCenter }
+        - { Key: "plumb:governed", Value: "true" }
+
+  # Runtime config lives in code too. Someone "hot-fixing" the rate limit
+  # in the console is drift, but it might be intentional, so policy says
+  # a human approves the revert instead of auto-reverting.
+  RateLimitParameter:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: !Sub "/${AWS::StackName}/rate-limit-rps"
+      Type: String
+      Value: "250"
+      Description: Max requests per second per client
+      Tags:
+        owner: !Ref Owner
+        cost-center: !Ref CostCenter
+        "plumb:governed": "true"
+
+Outputs:
+  VpcId:
+    Value: !Ref Vpc
+  SecurityGroupId:
+    Value: !GetAtt ApiSecurityGroup.GroupId
+  BucketName:
+    Value: !Ref ArtifactBucket
+  RateLimitParameterName:
+    Value: !Ref RateLimitParameter

@@ -1,0 +1,43 @@
+# Plumb shift-left policy (AWS CloudFormation Guard).
+# CI runs this against every workload template, so non-compliant infrastructure
+# never reaches AWS. The same invariants are enforced at runtime by AWS Config
+# (infra/config.tf). Why both: CI only sees code, Config sees what is live.
+#
+# Each block below runs per resource (or per rule), so one compliant
+# resource can never hide a non-compliant one.
+
+let buckets   = Resources.*[ Type == 'AWS::S3::Bucket' ]
+let taggable  = Resources.*[ Type in ['AWS::EC2::SecurityGroup', 'AWS::S3::Bucket', 'AWS::EC2::VPC'] ]
+let world_ingress = Resources.*[ Type == 'AWS::EC2::SecurityGroup' ].Properties.SecurityGroupIngress[ CidrIp == '0.0.0.0/0' ]
+
+# Mirrors AWS Config managed rule: restricted-ssh (INCOMING_SSH_DISABLED)
+rule no_ssh_from_internet when %world_ingress !empty {
+    %world_ingress {
+        FromPort > 22 or ToPort < 22 <<SSH (22) must never be open to 0.0.0.0/0. Use SSM Session Manager instead.>>
+    }
+}
+
+# Mirrors AWS Config managed rule: s3-bucket-level-public-access-prohibited
+rule buckets_block_public_access when %buckets !empty {
+    %buckets {
+        Properties.PublicAccessBlockConfiguration.BlockPublicAcls == true
+        Properties.PublicAccessBlockConfiguration.BlockPublicPolicy == true
+        Properties.PublicAccessBlockConfiguration.IgnorePublicAcls == true
+        Properties.PublicAccessBlockConfiguration.RestrictPublicBuckets == true <<All four S3 public access block settings must be true.>>
+    }
+}
+
+# Mirrors AWS Config managed rule: s3-bucket-versioning-enabled
+rule buckets_versioned when %buckets !empty {
+    %buckets {
+        Properties.VersioningConfiguration.Status == 'Enabled' <<Artifact buckets must be versioned so bad releases can be rolled back.>>
+    }
+}
+
+# Mirrors AWS Config managed rule: required-tags
+rule ownership_tags when %taggable !empty {
+    %taggable {
+        Properties.Tags[ Key == 'owner' ] !empty
+        Properties.Tags[ Key == 'cost-center' ] !empty <<Every resource needs owner and cost-center tags.>>
+    }
+}

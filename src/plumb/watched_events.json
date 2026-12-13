@@ -1,0 +1,29 @@
+{
+  "ec2.amazonaws.com": [
+    "AuthorizeSecurityGroupIngress",
+    "RevokeSecurityGroupIngress",
+    "AuthorizeSecurityGroupEgress",
+    "RevokeSecurityGroupEgress",
+    "ModifySecurityGroupRules",
+    "CreateTags",
+    "DeleteTags"
+  ],
+  "s3.amazonaws.com": [
+    "PutBucketPublicAccessBlock",
+    "DeleteBucketPublicAccessBlock",
+    "PutBucketVersioning",
+    "PutBucketTagging",
+    "DeleteBucketTagging",
+    "PutBucketPolicy",
+    "DeleteBucketPolicy",
+    "PutBucketAcl",
+    "PutBucketEncryption",
+    "DeleteBucketEncryption"
+  ],
+  "ssm.amazonaws.com": [
+    "PutParameter",
+    "DeleteParameter",
+    "AddTagsToResource",
+    "RemoveTagsFromResource"
+  ]
+}

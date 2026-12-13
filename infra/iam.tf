@@ -1,0 +1,229 @@
+# IAM: one role per job, each with only the permissions that job needs.
+# Write permissions are fenced by the plumb:governed tag or by resource-name prefix.
+
+locals {
+  bucket_arn_prefix = "arn:aws:s3:::${local.stack}-artifacts-*"
+  param_arn_prefix  = "arn:aws:ssm:${var.region}:${local.account}:parameter/${local.stack}/*"
+  governed_cond = {
+    test     = "StringEquals"
+    variable = "aws:ResourceTag/${local.governed}"
+    values   = ["true"]
+  }
+}
+
+data "aws_iam_policy_document" "assume_lambda" {
+  statement {
+    actions = ["sts:AssumeRole"]
+    principals {
+      type        = "Service"
+      identifiers = ["lambda.amazonaws.com"]
+    }
+  }
+}
+
+data "aws_iam_policy_document" "common" {
+  statement {
+    sid       = "Ledger"
+    actions   = ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:UpdateItem", "dynamodb:DeleteItem", "dynamodb:Scan"]
+    resources = [aws_dynamodb_table.ledger.arn]
+  }
+  statement {
+    sid       = "Notify"
+    actions   = ["sns:Publish"]
+    resources = [aws_sns_topic.alerts.arn]
+  }
+  statement {
+    sid       = "ReadMode"
+    actions   = ["ssm:GetParameter"]
+    resources = [aws_ssm_parameter.mode.arn]
+  }
+  statement {
+    sid       = "ResolveOwnership"
+    actions   = ["cloudformation:DescribeStacks", "cloudformation:DescribeStackResources", "cloudformation:ListStacks"]
+    resources = ["*"] # lookup by physical id has no resource-level scoping
+  }
+}
+
+# Drift responder
+
+resource "aws_iam_role" "drift" {
+  name               = "${local.name}-drift-responder"
+  assume_role_policy = data.aws_iam_policy_document.assume_lambda.json
+}
+
+data "aws_iam_policy_document" "drift" {
+  source_policy_documents = [data.aws_iam_policy_document.common.json]
+
+  statement {
+    sid       = "Logs"
+    actions   = ["logs:CreateLogStream", "logs:PutLogEvents"]
+    resources = ["${aws_cloudwatch_log_group.drift.arn}:*"]
+  }
+  statement {
+    sid = "DetectDrift"
+    actions = ["cloudformation:DetectStackDrift", "cloudformation:DetectStackResourceDrift",
+    "cloudformation:DescribeStackDriftDetectionStatus", "cloudformation:DescribeStackResourceDrifts"]
+    resources = ["*"]
+  }
+  # CloudFormation drift detection reads live resources with the CALLER's permissions.
+  statement {
+    sid       = "ReadForDriftDetection"
+    actions   = ["ec2:Describe*", "ssm:DescribeParameters"]
+    resources = ["*"]
+  }
+  statement {
+    sid       = "ReadWorkloadBucket"
+    actions   = ["s3:Get*", "s3:List*"]
+    resources = [local.bucket_arn_prefix]
+  }
+  statement {
+    sid       = "ReadWorkloadParams"
+    actions   = ["ssm:GetParameter", "ssm:GetParameters", "ssm:ListTagsForResource"]
+    resources = [local.param_arn_prefix]
+  }
+  # Writes: only on resources tagged plumb:governed=true / named for the governed stack
+  statement {
+    sid = "RevertSecurityGroups"
+    actions = ["ec2:RevokeSecurityGroupIngress", "ec2:AuthorizeSecurityGroupIngress",
+    "ec2:RevokeSecurityGroupEgress", "ec2:AuthorizeSecurityGroupEgress", "ec2:CreateTags", "ec2:DeleteTags"]
+    resources = ["arn:aws:ec2:${var.region}:${local.account}:security-group/*"]
+    condition {
+      test     = local.governed_cond.test
+      variable = local.governed_cond.variable
+      values   = local.governed_cond.values
+    }
+  }
+  statement {
+    sid       = "RevertBuckets"
+    actions   = ["s3:PutBucketPublicAccessBlock", "s3:PutBucketVersioning", "s3:PutBucketTagging"]
+    resources = [local.bucket_arn_prefix]
+  }
+  statement {
+    sid       = "RevertParams"
+    actions   = ["ssm:PutParameter", "ssm:AddTagsToResource", "ssm:RemoveTagsFromResource"]
+    resources = [local.param_arn_prefix]
+  }
+  statement {
+    sid       = "GenericFallback"
+    actions   = ["cloudcontrol:UpdateResource", "cloudcontrol:GetResourceRequestStatus", "cloudcontrol:GetResource"]
+    resources = ["*"] # Cloud Control runs with the caller's permissions, so the statements above still bound it
+  }
+}
+
+resource "aws_iam_role_policy" "drift" {
+  role   = aws_iam_role.drift.id
+  policy = data.aws_iam_policy_document.drift.json
+}
+
+# Compliance responder
+
+resource "aws_iam_role" "compliance" {
+  name               = "${local.name}-compliance-responder"
+  assume_role_policy = data.aws_iam_policy_document.assume_lambda.json
+}
+
+data "aws_iam_policy_document" "compliance" {
+  source_policy_documents = [data.aws_iam_policy_document.common.json]
+
+  statement {
+    sid       = "Logs"
+    actions   = ["logs:CreateLogStream", "logs:PutLogEvents"]
+    resources = ["${aws_cloudwatch_log_group.compliance.arn}:*"]
+  }
+  statement {
+    sid     = "StartRunbooks"
+    actions = ["ssm:StartAutomationExecution"]
+    # AWS-owned runbooks are addressed as arn:aws:ssm:<region>::document/<name> (no account id)
+    resources = concat(
+      [for r in local.compliance_rules : "arn:aws:ssm:${var.region}::document/${r.document}" if try(r.document, null) != null],
+      [for r in local.compliance_rules : "arn:aws:ssm:${var.region}:*:automation-definition/${r.document}:*" if try(r.document, null) != null],
+      ["arn:aws:ssm:${var.region}:${local.account}:automation-execution/*"]
+    )
+  }
+  statement {
+    sid       = "PassAutomationRole"
+    actions   = ["iam:PassRole"]
+    resources = [aws_iam_role.ssm_automation.arn]
+    condition {
+      test     = "StringEquals"
+      variable = "iam:PassedToService"
+      values   = ["ssm.amazonaws.com"]
+    }
+  }
+}
+
+resource "aws_iam_role_policy" "compliance" {
+  role   = aws_iam_role.compliance.id
+  policy = data.aws_iam_policy_document.compliance.json
+}
+
+# Role assumed by SSM Automation runbooks
+
+resource "aws_iam_role" "ssm_automation" {
+  name = "${local.name}-ssm-automation"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect    = "Allow", Action = "sts:AssumeRole"
+      Principal = { Service = "ssm.amazonaws.com" }
+      Condition = { StringEquals = { "aws:SourceAccount" = local.account } }
+    }]
+  })
+}
+
+data "aws_iam_policy_document" "ssm_automation" {
+  statement {
+    sid       = "Read"
+    actions   = ["ec2:DescribeSecurityGroups", "ec2:DescribeSecurityGroupRules", "s3:GetBucketPublicAccessBlock", "s3:GetBucketVersioning"]
+    resources = ["*"]
+  }
+  statement {
+    sid       = "CloseSsh"
+    actions   = ["ec2:RevokeSecurityGroupIngress"]
+    resources = ["arn:aws:ec2:${var.region}:${local.account}:security-group/*"]
+    condition {
+      test     = local.governed_cond.test
+      variable = local.governed_cond.variable
+      values   = local.governed_cond.values
+    }
+  }
+  statement {
+    sid       = "FixBuckets"
+    actions   = ["s3:PutBucketPublicAccessBlock", "s3:PutBucketVersioning"]
+    resources = ["arn:aws:s3:::*"] # S3 bucket APIs cannot be conditioned on bucket tags; Config's tag scope selects targets
+  }
+}
+
+resource "aws_iam_role_policy" "ssm_automation" {
+  role   = aws_iam_role.ssm_automation.id
+  policy = data.aws_iam_policy_document.ssm_automation.json
+}
+
+# AWS Config recorder role
+
+resource "aws_iam_role" "config" {
+  name = "${local.name}-config"
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect = "Allow", Action = "sts:AssumeRole", Principal = { Service = "config.amazonaws.com" }
+    }]
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "config" {
+  role       = aws_iam_role.config.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AWS_ConfigRole"
+}
+
+resource "aws_iam_role_policy" "config" {
+  role = aws_iam_role.config.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      { Effect = "Allow", Action = ["s3:PutObject"], Resource = "${aws_s3_bucket.config.arn}/AWSLogs/${local.account}/*",
+      Condition = { StringLike = { "s3:x-amz-acl" = "bucket-owner-full-control" } } },
+      { Effect = "Allow", Action = ["s3:GetBucketAcl"], Resource = aws_s3_bucket.config.arn }
+    ]
+  })
+}
