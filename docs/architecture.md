@@ -60,7 +60,7 @@ Everything Plumb needs is in `infra/` (Terraform): about 50 resources, applied b
 
 - **CI** (`.github/workflows/ci.yml`, every push and PR): unit tests, `terraform fmt`/`validate`, `cfn-lint`, the cfn-guard gate with its negative test, a package build that checks the Terraform files are inside the wheel, and a secret scan.
 - **CD** (`.github/workflows/cd.yml`, when the example template changes on `main`): policy gate → **a person approves** the `production` environment → GitHub gets short-lived AWS credentials through OIDC → change set preview → deploy through a CloudFormation service role → drift detection must say `IN_SYNC`, or the run fails.
-- **Docs** (`.github/workflows/pages.yml`): builds this site from `docs/` and publishes it to GitHub Pages.
+- **Docs**: CI builds the website from `site/` + `docs/` and fails on any broken link. View it locally with `make serve-site`.
 
 That pipeline is the *legitimate* way to change the stack. Any other change is drift.
 
