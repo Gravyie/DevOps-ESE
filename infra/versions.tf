@@ -15,7 +15,7 @@ provider "aws" {
     tags = {
       project    = "plumb"
       managed-by = "terraform"
-      repo       = var.github_repo
+      repo       = var.github_repo != "" ? var.github_repo : "none"
     }
   }
 }
@@ -25,7 +25,9 @@ data "aws_caller_identity" "me" {}
 locals {
   account    = data.aws_caller_identity.me.account_id
   name       = var.name_prefix
-  stack      = var.workload_stack_name
+  stack      = var.example_stack_name
+  example    = var.example_stack
+  gh_deploy  = var.example_stack && var.github_repo != ""
   governed   = "plumb:governed"
   lambda_src = "${path.module}/../src"
 }

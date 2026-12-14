@@ -12,7 +12,7 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent
 
-# palette (matches the console)
+# palette (matches the web view)
 INK, MUTED = "#1e1e1e", "#5c5c5c"
 BLUE, GREEN, ORANGE, PURPLE, RED, YELLOW, TEAL, GREY = (
     "#a5d8ff", "#b2f2bb", "#ffd8a8", "#d0bfff", "#ffc9c9", "#fff3bf", "#c3fae8", "#e9ecef")
@@ -106,13 +106,13 @@ def architecture():
     d.text(40, 62, "Git is the declared state. AWS is the live state. Plumb closes the gap and records everything.", 18, MUTED)
 
     d.zone(30, 120, 330, 550, "Change sources")
-    d.box("git", 60, 170, 270, 90, "Git: workload/payments-api.yaml\n(the declared state)", GREEN)
+    d.box("git", 60, 170, 270, 90, "Git: your stack's template\n(the declared state)", GREEN)
     d.box("ci", 60, 300, 270, 100, "GitHub Actions\nCI: lint · cfn-guard · tests\nCD: change set via OIDC\n(no stored keys)", GREEN, 15)
     d.box("human", 60, 470, 270, 90, "Engineer in console / CLI\n= the drift source", RED)
     d.arrow("git", "ci", "b", "t", "PR merged")
 
-    d.zone(400, 120, 470, 550, "AWS: governed workload + sensors")
-    d.box("cfn", 430, 170, 410, 90, "CloudFormation stack: payments-api\nVPC · SecurityGroup · S3 bucket · SSM param", BLUE)
+    d.zone(400, 120, 470, 550, "AWS: your watched stacks + sensors")
+    d.box("cfn", 430, 170, 410, 90, "Watched CloudFormation stacks\ntag plumb:governed=true (plumb watch)", BLUE)
     d.box("ct", 430, 320, 190, 80, "CloudTrail\n(who changed what)", ORANGE)
     d.box("cfg", 650, 320, 190, 80, "AWS Config\n4 managed rules", ORANGE)
     d.box("eb", 430, 450, 410, 80, "Amazon EventBridge\nAPI-call rule · compliance rule · 6h scan", PURPLE)
@@ -139,12 +139,12 @@ def architecture():
     d.box("ddb", 60, 760, 300, 110, "DynamoDB ledger\nincidents · timeline · locks\ncircuit breaker · exemptions", TEAL, 15)
     d.box("sns", 400, 760, 230, 110, "SNS alerts\n(email)", TEAL)
     d.box("cw", 670, 760, 320, 110, "CloudWatch\nEMF metrics: MTTD, MTTR\ndashboard + 3 alarms", TEAL, 15)
-    d.box("console", 1030, 760, 330, 110, "Plumb console (local)\nreview · revert · accept · exempt\nall actions go through the\ndrift responder (single writer)", GREEN, 14)
+    d.box("console", 1030, 760, 330, 110, "plumb CLI + web view (your laptop)\nstatus · undo · keep · check · watch\nactions go through the\ndrift responder (single writer)", GREEN, 14)
     d.arrow("resp", "ddb", "b@0.19", "t", "every step: ledger timeline · EMF metrics · SNS", MUTED, via=[(1000, 690), (210, 690)])
     d.arrow("cw", "sns", "l", "r", "alarm")
     d.arrow("console", "drift", "r", "r", "invoke", ACCENT, via=[(1420, 815), (1420, 235)])
 
-    d.text(40, 920, "Everything above is created by Terraform (infra/) and removed by one `make down`. "
+    d.text(40, 920, "Everything above is created by `plumb setup` (Terraform) and removed by `plumb uninstall`. "
                     "Cost while idle: about $0. No compute runs unless something changes.", 16, MUTED)
     d.save("01-architecture.excalidraw")
 

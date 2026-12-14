@@ -41,14 +41,27 @@ def test_revert_s3_public_access_block():
 
 
 def test_unknown_property_falls_back_to_cloud_control():
+    sys_tag = {"Key": "aws:cloudformation:stack-name", "Value": "s"}
     cc = Recorder({"update_resource": {"ProgressEvent": {"RequestToken": "t"}},
+                   "get_resource": {"ResourceDescription": {"Properties": json.dumps({"Tags": [sys_tag]})}},
                    "get_resource_request_status": {"ProgressEvent": {"OperationStatus": "SUCCESS"}}})
     drift = {"ExpectedProperties": json.dumps({"Tags": [{"Key": "owner", "Value": "x"}]}), "ActualProperties": "{}"}
     out = revert(lambda n: cc, "AWS::EC2::SecurityGroup", "sg-1", ["Tags"], drift)
-    patch = json.loads(cc.calls[0][1]["PatchDocument"])
-    assert patch == [{"op": "add", "path": "/Tags", "value": [{"Key": "owner", "Value": "x"}]}]
+    update = next(kw for name, kw in cc.calls if name == "update_resource")
+    patch = json.loads(update["PatchDocument"])
+    assert patch == [{"op": "add", "path": "/Tags", "value": [{"Key": "owner", "Value": "x"}, sys_tag]}]
     assert "cloudcontrol" in out[0]
 
 
 def test_cloudcontrol_patch_removes_undeclared_properties():
     assert cloudcontrol_patch(["Extra"], {}) == [{"op": "remove", "path": "/Extra"}]
+
+
+def test_tag_revert_keeps_aws_system_tags():
+    from plumb.reverters import keep_system_tags
+    declared = [{"Key": "owner", "Value": "team"}, {"Key": "cost-center", "Value": "cc-1"}]
+    live = [{"Key": "owner", "Value": "team"}, {"Key": "aws:cloudformation:stack-name", "Value": "s"}]
+    out = keep_system_tags(declared, live)
+    assert {"Key": "cost-center", "Value": "cc-1"} in out
+    assert {"Key": "aws:cloudformation:stack-name", "Value": "s"} in out
+    assert len(out) == 3

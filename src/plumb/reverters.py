@@ -116,6 +116,10 @@ SPECIALISED: dict[str, Callable] = {
 
 # Generic fallback: Cloud Control API
 
+def keep_system_tags(declared: list[dict], live: list[dict]) -> list[dict]:
+    return list(declared) + [t for t in live if str(t.get("Key", "")).startswith("aws:")]
+
+
 def cloudcontrol_patch(props: list[str], expected: dict) -> list[dict]:
     """JSON Patch (RFC 6902) setting each property back to its declared value."""
     patch = []
@@ -129,6 +133,12 @@ def cloudcontrol_patch(props: list[str], expected: dict) -> list[dict]:
 
 def _revert_cloudcontrol(clients, resource_type: str, physical_id: str, props: list[str], expected: dict) -> list[str]:
     cc = clients("cloudcontrol")
+    if "Tags" in props:
+        # AWS keeps its own aws:* tags (e.g. aws:cloudformation:stack-name) on the resource. They are not in
+        # the template, and nobody may remove them, so carry them over from the live resource.
+        desc = cc.get_resource(TypeName=resource_type, Identifier=physical_id).get("ResourceDescription") or {}
+        live = json.loads(desc.get("Properties") or "{}")
+        expected = {**expected, "Tags": keep_system_tags(expected.get("Tags") or [], live.get("Tags") or [])}
     patch = cloudcontrol_patch(props, expected)
     token = cc.update_resource(TypeName=resource_type, Identifier=physical_id,
                                PatchDocument=json.dumps(patch))["ProgressEvent"]["RequestToken"]

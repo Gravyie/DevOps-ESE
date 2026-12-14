@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>plumb · keep your AWS stacks matching Git</title>
+  <meta name="description" content="Plumb notices changes made by hand to your CloudFormation stacks within seconds, then undoes them, asks you, or tells you.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0v6' stroke='%2314110F' stroke-width='2'/%3E%3Crect x='8' y='6' width='8' height='3' rx='1' fill='%2314110F'/%3E%3Cpath d='M7 10h10l-5 13z' fill='%23FF4D00'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="nav"><div class="nav-in">
+  <a class="brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0v6" stroke="#14110F" stroke-width="1.6"/><rect x="8" y="6" width="8" height="3" rx="1" fill="#14110F"/><path d="M7 10h10l-5 13z" fill="#FF4D00"/></svg><span>plumb</span></a>
+  <nav class="nav-links">
+    <a class="hide-sm" href="#how">How it works</a>
+    <a class="hide-sm" href="#install">Install</a>
+    <a href="docs/">Docs</a>
+    <a href="https://github.com/Gravyie/DevOps-ESE">GitHub ↗</a>
+  </nav>
+</div></header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Open source · AWS CloudFormation · drift &amp; compliance</p>
+      <h1 class="display">Your AWS stacks,<br>kept <em>matching Git.</em></h1>
+      <p class="lede">Someone opens a port in the AWS console at 2&nbsp;a.m. Plumb notices within seconds, compares it with Git, and puts it back, or asks you first if it might have been on purpose.</p>
+      <div class="ctas">
+        <a class="btn ink" href="docs/getting-started.html">Get started</a>
+        <a class="btn" href="#how">See how it works</a>
+      </div>
+    </div>
+    <div class="term" aria-label="Example terminal session">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="line" style="animation-delay:.1s"><span class="p">$</span> plumb try open-ssh</div>
+      <div class="line" style="animation-delay:.5s"><span class="d">05:35:10</span>  You: Open port 22 (SSH) to the whole internet.</div>
+      <div class="line" style="animation-delay:1.3s"><span class="d">05:35:12</span>  <span class="y">Plumb:</span> Noticed the change and compared it with Git.</div>
+      <div class="line" style="animation-delay:1.8s"><span class="d">05:35:12</span>  <span class="y">Plumb:</span> Rule net.ingress: risky, so undo automatically.</div>
+      <div class="line" style="animation-delay:2.4s"><span class="d">05:35:13</span>  <span class="y">Plumb:</span> Removed the extra rule (tcp/22 from 0.0.0.0/0).</div>
+      <div class="line" style="animation-delay:3.0s"><span class="d">05:35:13</span>  <span class="y">Plumb:</span> Checked again: it matches Git.</div>
+      <div class="line" style="animation-delay:3.6s"> </div>
+      <div class="line" style="animation-delay:3.7s"><span class="g">✓ Fixed</span>  Put back 3s after the change, and checked.</div>
+    </div>
+  </div>
+
+  <section class="band"><div class="wrap">
+    <h2 class="h2">Three things go wrong when infrastructure is changed by hand.</h2>
+    <p class="sub">Your team defines infrastructure in Git and deploys it through a pipeline. Then someone "quickly" changes it in the console.</p>
+    <div class="grid3">
+      <div class="card"><span class="num">1</span><h3>It becomes unsafe</h3><p>An SSH port open to the whole internet is scanned within minutes. A bucket without public-access protection is the classic data leak.</p><p class="quote">"I'll close it after debugging."</p></div>
+      <div class="card"><span class="num">2</span><h3>Git stops telling the truth</h3><p>The template says one thing, AWS runs another. The next deploy may silently undo the change, or collide with it.</p><p class="quote">"Who changed the rate limit to 100000?"</p></div>
+      <div class="card"><span class="num">3</span><h3>Nobody notices</h3><p>CloudFormation can detect drift, but only when someone asks, and it never fixes anything. AWS Config flags unsafe settings, but doesn't know what Git says.</p><p class="quote">"It's been like that for months?"</p></div>
+    </div>
+  </div></section>
+
+  <section class="band" id="how"><div class="wrap">
+    <h2 class="h2">What Plumb does, every time.</h2>
+    <p class="sub">The same five steps for every change, whoever made it and however they made it.</p>
+    <div class="grid5">
+      <div class="card step"><span class="num">1</span><h3>Notice</h3><p>Every change is an API call. CloudTrail records it, and EventBridge hands it to Plumb within seconds.</p><span class="svc">CloudTrail · EventBridge</span></div>
+      <div class="card step"><span class="num">2</span><h3>Compare</h3><p>Plumb asks CloudFormation: does this resource still match the template? What is different?</p><span class="svc">CloudFormation drift detection</span></div>
+      <div class="card step"><span class="num">3</span><h3>Decide</h3><p>A rules file in Git says: undo it, ask a person, or just report it.</p><span class="svc">remediation_policy.json</span></div>
+      <div class="card step"><span class="num">4</span><h3>Fix</h3><p>The smallest change that restores Git's version. One firewall rule, not the whole group.</p><span class="svc">Lambda · EC2 · S3 · SSM</span></div>
+      <div class="card step"><span class="num">5</span><h3>Check</h3><p>CloudFormation is asked again. It's only "fixed" when it really matches Git.</p><span class="svc">CloudFormation · DynamoDB log</span></div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2 class="h2">Not every change is a mistake.</h2>
+    <p class="sub">Some changes are never OK by hand. Others might be an emergency fix during an outage. Plumb treats them differently, and you decide which is which.</p>
+    <div class="grid3">
+      <div class="card"><span class="pill p-undo">Undo automatically</span><h3>Risky, never on purpose</h3><ul><li>A port opened to the internet</li><li>A bucket's public-access protection turned off</li><li>Bucket versioning turned off</li></ul></div>
+      <div class="card"><span class="pill p-ask">Ask you first</span><h3>Might be on purpose</h3><ul><li>A setting's value changed (rate limit, feature flag)</li><li>Anything without a rule yet</li></ul><p class="quote" style="margin-top:14px">plumb undo 56d5 &nbsp;·&nbsp; plumb keep 56d5</p></div>
+      <div class="card"><span class="pill p-tell">Tell you</span><h3>Low risk, update Git</h3><ul><li>Tags changed or removed</li><li>A resource deleted by hand (redeploy from Git)</li></ul></div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2 class="h2">See everything at a glance.</h2>
+    <p class="sub"><code>plumb ui</code> opens a local web view: what needs you, what happened in plain words, Git vs live side by side, and one-click undo. It runs on your laptop with your own credentials. Nothing is hosted.</p>
+    <img class="shot" src="assets/ui.png" alt="The plumb web view showing changes that need a decision and a history of fixed changes">
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2 class="h2">Measured on a real AWS account.</h2>
+    <p class="sub">Not estimated: every incident records when the change happened (CloudTrail), when Plumb noticed, and when CloudFormation confirmed the fix.</p>
+    <div class="stats">
+      <div class="stat"><b>4-8 s</b><span>from a change to Plumb noticing it</span></div>
+      <div class="stat"><b>3-9 s</b><span>from a change to undone <em>and confirmed</em></span></div>
+      <div class="stat"><b>0</b><span>access keys: Lambda roles, and GitHub OIDC for deploys</span></div>
+      <div class="stat"><b>&lt; $1</b><span>per day; nothing runs unless something changes</span></div>
+    </div>
+  </div></section>
+
+  <section class="band" id="install"><div class="wrap two">
+    <div>
+      <h2 class="h2">Install in three commands.</h2>
+      <p class="sub">You need an AWS account, Terraform and Python. <code>plumb setup</code> shows you the Terraform plan and asks before it changes anything. <code>plumb uninstall</code> removes all of it and checks that nothing is left behind.</p>
+      <a class="btn ink" href="docs/getting-started.html">Read Getting started</a>
+    </div>
+    <pre class="code"><span class="c"># the plumb command</span>
+pipx install git+https://github.com/Gravyie/DevOps-ESE
+
+<span class="c"># deploy into your account (+ an example stack to try)</span>
+plumb setup --region ap-south-1 --example
+
+<span class="c"># break it on purpose, watch it get fixed</span>
+plumb try open-ssh
+
+<span class="c"># protect your own stack</span>
+plumb watch my-stack</pre>
+  </div></section>
+
+  <section class="band"><div class="wrap two">
+    <div>
+      <h2 class="h2">Built to be trusted with production.</h2>
+      <p class="sub">A tool that changes infrastructure by itself must be harder to misuse than the problem it solves.</p>
+      <a class="btn" href="docs/safety.html">All safety guard rails</a>
+    </div>
+    <ul class="checks">
+      <li><b>Opt-in per stack.</b> The watch tag is also the IAM permission: no tag, no changes.</li>
+      <li><b>Never fights your deploys.</b> Changes made by CloudFormation, and Plumb's own fixes, are ignored.</li>
+      <li><b>Every fix is verified.</b> "Fixed" means CloudFormation confirmed it, not "the API call returned".</li>
+      <li><b>Stops when something fights back.</b> After 3 fixes in 10 minutes it stops and asks a person.</li>
+      <li><b>Report-only switch.</b> <code>plumb autofix off</code>; if the switch can't be read, it assumes off.</li>
+      <li><b>Full audit trail.</b> Who changed what, from where, what Plumb did, who approved.</li>
+    </ul>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2 class="h2">Under the hood.</h2>
+    <p class="sub">Eleven AWS services, each with one job. Everything is deployed by Terraform and removed by one command.</p>
+    <div class="arch"><img src="docs/diagrams/01-architecture.svg" alt="Plumb architecture diagram"></div>
+    <p style="margin-top:22px"><a class="btn" href="docs/architecture.html">Architecture</a> &nbsp; <a class="btn" href="docs/how-it-works.html">How it works</a></p>
+  </div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>plumb · built for IT317E DevOps Engineering, UC10: Drift Detection &amp; Automated Compliance Remediation · <a href="docs/uc10.html">for reviewers</a></span>
+  <span><a href="docs/">Docs</a> · <a href="https://github.com/Gravyie/DevOps-ESE">GitHub</a></span>
+</div></footer>
+</body>
+</html>

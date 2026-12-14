@@ -2,6 +2,7 @@
 # Write permissions are fenced by the plumb:governed tag or by resource-name prefix.
 
 locals {
+  # used only by the example stack's CloudFormation role (workload.tf)
   bucket_arn_prefix = "arn:aws:s3:::${local.stack}-artifacts-*"
   param_arn_prefix  = "arn:aws:ssm:${var.region}:${local.account}:parameter/${local.stack}/*"
   governed_cond = {
@@ -71,19 +72,24 @@ data "aws_iam_policy_document" "drift" {
     actions   = ["ec2:Describe*", "ssm:DescribeParameters"]
     resources = ["*"]
   }
+  # Bucket-level reads only (s3:GetBucket* and friends). No s3:GetObject: Plumb never reads your data.
   statement {
-    sid       = "ReadWorkloadBucket"
-    actions   = ["s3:Get*", "s3:List*"]
-    resources = [local.bucket_arn_prefix]
+    sid = "ReadBucketSettings"
+    actions = ["s3:GetBucket*", "s3:GetEncryptionConfiguration", "s3:GetLifecycleConfiguration",
+      "s3:GetReplicationConfiguration", "s3:GetAccelerateConfiguration", "s3:GetAnalyticsConfiguration",
+      "s3:GetInventoryConfiguration", "s3:GetMetricsConfiguration", "s3:GetIntelligentTieringConfiguration",
+    "s3:ListAllMyBuckets"]
+    resources = ["*"]
   }
   statement {
-    sid       = "ReadWorkloadParams"
+    sid       = "ReadParameters"
     actions   = ["ssm:GetParameter", "ssm:GetParameters", "ssm:ListTagsForResource"]
-    resources = [local.param_arn_prefix]
+    resources = ["arn:aws:ssm:${var.region}:${local.account}:parameter/*"]
   }
-  # Writes: only on resources tagged plumb:governed=true / named for the governed stack
+  # WRITES are fenced by the watch tag. `plumb watch` tags a stack, CloudFormation copies the tag
+  # onto its resources, and only then may Plumb change them. `plumb unwatch` takes the permission away.
   statement {
-    sid = "RevertSecurityGroups"
+    sid = "RevertWatchedSecurityGroups"
     actions = ["ec2:RevokeSecurityGroupIngress", "ec2:AuthorizeSecurityGroupIngress",
     "ec2:RevokeSecurityGroupEgress", "ec2:AuthorizeSecurityGroupEgress", "ec2:CreateTags", "ec2:DeleteTags"]
     resources = ["arn:aws:ec2:${var.region}:${local.account}:security-group/*"]
@@ -93,20 +99,38 @@ data "aws_iam_policy_document" "drift" {
       values   = local.governed_cond.values
     }
   }
+  # VPC tags (hygiene rule) on watched VPCs
   statement {
-    sid       = "RevertBuckets"
-    actions   = ["s3:PutBucketPublicAccessBlock", "s3:PutBucketVersioning", "s3:PutBucketTagging"]
-    resources = [local.bucket_arn_prefix]
+    sid       = "RetagWatchedVpcs"
+    actions   = ["ec2:CreateTags", "ec2:DeleteTags"]
+    resources = ["arn:aws:ec2:${var.region}:${local.account}:vpc/*"]
+    condition {
+      test     = local.governed_cond.test
+      variable = local.governed_cond.variable
+      values   = local.governed_cond.values
+    }
   }
   statement {
-    sid       = "RevertParams"
+    sid       = "RevertWatchedParameters"
     actions   = ["ssm:PutParameter", "ssm:AddTagsToResource", "ssm:RemoveTagsFromResource"]
-    resources = [local.param_arn_prefix]
+    resources = ["arn:aws:ssm:${var.region}:${local.account}:parameter/*"]
+    condition {
+      test     = local.governed_cond.test
+      variable = local.governed_cond.variable
+      values   = local.governed_cond.values
+    }
+  }
+  # S3 cannot be fenced by tags in IAM, so the code checks the stack's tag before acting, and the role
+  # can only switch protective settings (public-access block, versioning) and tags.
+  statement {
+    sid       = "RevertBucketSettings"
+    actions   = ["s3:PutBucketPublicAccessBlock", "s3:PutBucketVersioning", "s3:PutBucketTagging"]
+    resources = ["arn:aws:s3:::*"]
   }
   statement {
     sid       = "GenericFallback"
-    actions   = ["cloudcontrol:UpdateResource", "cloudcontrol:GetResourceRequestStatus", "cloudcontrol:GetResource"]
-    resources = ["*"] # Cloud Control runs with the caller's permissions, so the statements above still bound it
+    actions   = ["cloudformation:UpdateResource", "cloudformation:GetResourceRequestStatus", "cloudformation:GetResource"] # Cloud Control API uses the cloudformation: prefix
+    resources = ["*"]                                                                                                      # Cloud Control runs with the caller's permissions, so the statements above still bound it
   }
 }
 

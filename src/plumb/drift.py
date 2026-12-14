@@ -279,7 +279,7 @@ def accept(deps, iid: str, accepted_by: str, hours: int = 72) -> dict:
 
 # full scan (safety net)
 
-def sweep(deps) -> dict:
+def sweep(deps, only: list[str] | None = None) -> dict:
     """Event-driven detection is fast but can miss changes (an API we don't watch,
     a dropped event). The scheduled full scan guarantees eventual detection."""
     cfn = deps.client("cloudformation")
@@ -287,6 +287,8 @@ def sweep(deps) -> dict:
     for page in cfn.get_paginator("describe_stacks").paginate():
         for st in page["Stacks"]:
             if st["StackStatus"].startswith("DELETE"):
+                continue
+            if only and st["StackName"] not in only:
                 continue
             if any(t["Key"] == deps.settings.governed_tag and t["Value"] == "true" for t in st.get("Tags", [])):
                 stacks.append(st["StackName"])
@@ -305,7 +307,8 @@ def sweep(deps) -> dict:
             process(deps, stack=name, logical_id=d["LogicalResourceId"], physical_id=d["PhysicalResourceId"],
                     resource_type=d["ResourceType"], source="scheduled-scan", drift=d)
         report.append({"stack": name, "status": st.get("StackDriftStatus", "UNKNOWN"), "drifted": len(drifts)})
-    deps.ledger.put_meta("last-sweep", at=now_ms(), stacks=report)
+    if not only:
+        deps.ledger.put_meta("last-sweep", at=now_ms(), stacks=report)
     metric("ScansCompleted")
     return {"stacks": report}
 

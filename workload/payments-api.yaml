@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >
-  payments-api — the sample workload that Plumb governs. This file in Git is the
+  payments-api - the sample workload that Plumb governs. This file in Git is the
   declared state. Any console change to these resources is drift, and Plumb
   detects it and reverts it. Contains no compute, so it costs nothing to run.
 
@@ -91,3 +91,6 @@ Outputs:
     Value: !Ref ArtifactBucket
   RateLimitParameterName:
     Value: !Ref RateLimitParameter
+  Purpose:
+    Description: Shown in the AWS console next to the stack's outputs.
+    Value: "Example stack watched by Plumb. Change it in Git (workload/payments-api.yaml), not in the console."

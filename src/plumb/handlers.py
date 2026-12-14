@@ -25,7 +25,7 @@ def drift_handler(event, context=None):
     deps = _deps()
     action = event.get("plumb_action")
     if action == "sweep" or event.get("detail-type") == "Scheduled Event":
-        return drift.sweep(deps)
+        return drift.sweep(deps, event.get("stacks"))
     if action == "revert":
         return drift.manual_revert(deps, event["incident_id"], event.get("by", "console"))
     if action == "accept":
