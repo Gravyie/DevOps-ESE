@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "plumb-drift"
+version = "1.0.0"
+description = "Keep your AWS CloudFormation stacks matching Git: notice changes made by hand within seconds, then undo, ask, or report."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["boto3>=1.34"]
+keywords = ["aws", "cloudformation", "drift", "compliance", "devops"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "cfn-lint>=1", "markdown>=3.5"]
+
+[project.scripts]
+plumb = "plumb_cli.cli:main"
+
+[project.urls]
+Homepage = "https://gravyie.github.io/DevOps-ESE/"
+Source = "https://github.com/Gravyie/DevOps-ESE"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/plumb", "src/plumb_cli"]
+
+# The Terraform code and the example template travel inside the package, so `plumb setup`
+# works from a pipx install with no git checkout. Listed file by file so local state
+# (terraform.tfstate, .terraform/, tfvars) can never end up in a wheel. tests/test_cli.py checks the list.
+[tool.hatch.build.targets.wheel.force-include]
+"infra/cloudtrail.tf" = "plumb_bundle/infra/cloudtrail.tf"
+"infra/config.tf" = "plumb_bundle/infra/config.tf"
+"infra/core.tf" = "plumb_bundle/infra/core.tf"
+"infra/events.tf" = "plumb_bundle/infra/events.tf"
+"infra/github.tf" = "plumb_bundle/infra/github.tf"
+"infra/iam.tf" = "plumb_bundle/infra/iam.tf"
+"infra/lambda.tf" = "plumb_bundle/infra/lambda.tf"
+"infra/observability.tf" = "plumb_bundle/infra/observability.tf"
+"infra/outputs.tf" = "plumb_bundle/infra/outputs.tf"
+"infra/variables.tf" = "plumb_bundle/infra/variables.tf"
+"infra/versions.tf" = "plumb_bundle/infra/versions.tf"
+"infra/workload.tf" = "plumb_bundle/infra/workload.tf"
+"workload/payments-api.yaml" = "plumb_bundle/workload/payments-api.yaml"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "infra/*.tf", "infra/terraform.tfvars.example", "workload", "README.md", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

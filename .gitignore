@@ -14,3 +14,7 @@ infra/.build/
 crash.log
 .env.mk
 infra/tfplan
+_site/
+dist/
+build/
+*.egg-info/

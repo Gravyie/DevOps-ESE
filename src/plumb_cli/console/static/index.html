@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>plumb</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0v6' stroke='%2314110F' stroke-width='2'/%3E%3Crect x='8' y='6' width='8' height='3' rx='1' fill='%2314110F'/%3E%3Cpath d='M7 10h10l-5 13z' fill='%23FF4D00'/%3E%3C/svg%3E">
+</head>
+<body>
+  <div id="demo" class="demo" hidden>
+    <b>Demo</b> Made-up data, no AWS account involved. Everything you click plays out the way the real thing does.
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <svg class="bob" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 0v6" stroke="currentColor" stroke-width="1.6"/>
+        <rect x="8" y="6" width="8" height="3" rx="1" fill="currentColor"/>
+        <path d="M7 10h10l-5 13z" fill="var(--orange)"/>
+      </svg>
+      <span class="word">plumb</span>
+      <span class="ctx mono" id="ctx">connecting…</span>
+    </div>
+    <div class="top-r">
+      <label class="switch" title="When on, Plumb undoes risky changes by itself. When off, it only records and reports.">
+        <input type="checkbox" id="autofix">
+        <span class="track"><i></i></span>
+        <span class="switch-text"><b>Auto-fix</b> <span id="autofix-state">…</span></span>
+      </label>
+      <button class="btn" id="check" title="Run CloudFormation drift detection on every watched stack now">Check now</button>
+      <a class="btn ghost" href="https://gravyie.github.io/DevOps-ESE/docs/" target="_blank" rel="noopener">Docs</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="status">
+      <p class="eyebrow mono" id="eyebrow">Your stacks compared with Git</p>
+      <h1 class="display" id="headline">Checking…</h1>
+      <p class="lede" id="sub">&nbsp;</p>
+      <ul class="facts" id="facts"></ul>
+    </section>
+
+    <section class="how" id="how" hidden>
+      <div class="how-head">
+        <h2>How Plumb works</h2>
+        <button class="link" id="how-close">Got it, hide this</button>
+      </div>
+      <ol class="how-steps">
+        <li><span class="n mono">1</span><b>Your stack is defined in Git.</b> A CloudFormation template says exactly what should exist and how it is set up.</li>
+        <li><span class="n mono">2</span><b>Someone changes it by hand.</b> A click in the AWS console, a CLI command, a script. AWS records who did it (CloudTrail).</li>
+        <li><span class="n mono">3</span><b>Plumb notices within seconds</b> and asks CloudFormation what is different from Git.</li>
+        <li><span class="n mono">4</span><b>Then it follows your rules:</b> undo risky changes by itself, ask you about changes that might be on purpose, report the rest. Every undo is checked afterwards.</li>
+      </ol>
+    </section>
+
+    <section id="needs" hidden>
+      <div class="sec-head"><h2>Needs you</h2><span class="hint" id="needs-hint"></span></div>
+      <div id="needs-list" class="cards"></div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>What happened</h2><span class="hint">Changes made outside your pipeline, newest first. Click one for details.</span></div>
+      <div id="feed" class="feed"><p class="empty">Loading…</p></div>
+      <button class="link more" id="more" hidden>Show older</button>
+    </section>
+
+    <section id="try" hidden>
+      <div class="sec-head"><h2>Try it</h2><span class="hint">Break the example stack on purpose. Nobody tells Plumb: it has to notice by itself, like in real life.</span></div>
+      <div class="try-grid" id="try-grid"></div>
+    </section>
+
+    <section class="two">
+      <div>
+        <div class="sec-head"><h2>What Plumb watches</h2><span class="hint" id="checked"></span></div>
+        <div id="stacks"></div>
+        <div class="sec-head sub"><h3>Safety rules for resources outside any stack</h3><span class="hint">AWS Config</span></div>
+        <ul class="rules" id="rules"></ul>
+      </div>
+      <div>
+        <div class="sec-head"><h2>What Plumb does with each kind of change</h2></div>
+        <table class="policy" id="policy"></table>
+        <p class="hint">These rules are a file in Git (<span class="mono">remediation_policy.json</span>). Change them with a pull request.</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>Local view. It reads your AWS account with your own credentials; actions go through Plumb, never around it.</span>
+      <span><a id="dash" target="_blank" rel="noopener" hidden>CloudWatch dashboard ↗</a> <button class="link" id="how-open">How Plumb works</button></span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
