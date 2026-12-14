@@ -1,6 +1,6 @@
 # Developer shortcuts. Users only need the `plumb` command (see README). `make help` lists targets.
 VENV := .venv
-BIN  := $(if $(wildcard $(VENV)/bin/python),$(VENV)/bin/,)
+BIN  := $(if $(wildcard $(VENV)/bin/python),$(CURDIR)/$(VENV)/bin/,)
 TF   := terraform -chdir=infra
 .DEFAULT_GOAL := help
 .PHONY: help dev test lint guard site serve-site demo check
