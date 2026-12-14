@@ -14,8 +14,30 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }   # same runtime as the Lambda
-      - run: pip install pytest boto3
-      - run: python -m pytest -q tests
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest -q
+      - name: docs site builds, with no broken links in the nav
+        run: python site/build.py
+
+  package:
+    # Proves `pipx install git+…` works: build the wheel, install it in a clean venv,
+    # and check the Terraform files really ship inside it.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install build && python -m build --wheel
+      - name: install the wheel in a clean venv and run it
+        run: |
+          python -m venv /tmp/v && /tmp/v/bin/pip install dist/*.whl
+          cd /tmp && /tmp/v/bin/plumb --version && /tmp/v/bin/plumb --help >/dev/null
+          /tmp/v/bin/python -c "from plumb_cli import installer; b = installer.bundle(); print(b); assert 'site-packages' in str(b)"
+      - name: every infra/*.tf file is in the wheel, and no state is
+        run: |
+          unzip -l dist/*.whl > files.txt
+          for f in infra/*.tf; do grep -q "plumb_bundle/$f" files.txt || { echo "::error::$f missing from the wheel"; exit 1; }; done
+          if grep -E "tfstate|tfvars|\.terraform/" files.txt; then echo "::error::state or tfvars in the wheel"; exit 1; fi
 
   infrastructure:
     runs-on: ubuntu-latest
