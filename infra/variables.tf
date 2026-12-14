@@ -8,8 +8,14 @@ variable "name_prefix" {
   default = "plumb"
 }
 
-variable "workload_stack_name" {
-  description = "Name of the governed sample CloudFormation stack."
+variable "example_stack" {
+  description = "Also deploy a small example CloudFormation stack (VPC, security group, bucket, parameter) to try Plumb on."
+  type        = bool
+  default     = false
+}
+
+variable "example_stack_name" {
+  description = "Name of the example stack."
   type        = string
   default     = "payments-api"
 }
@@ -49,16 +55,11 @@ variable "create_trail" {
 }
 
 variable "github_repo" {
-  description = "owner/repo allowed to deploy the workload via GitHub OIDC (no stored keys)."
+  description = "owner/repo whose GitHub Actions may deploy the example stack via OIDC (no stored keys). Empty = no deploy role."
   type        = string
-  default     = "Gravyie/DevOps-ESE"
+  default     = ""
 }
 
-variable "enable_github_deploy" {
-  description = "Create the GitHub OIDC role used by the CD workflow."
-  type        = bool
-  default     = true
-}
 
 variable "create_github_oidc_provider" {
   description = "Only one GitHub OIDC provider may exist per account. Set false if it already exists."
