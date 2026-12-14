@@ -3,6 +3,7 @@
   "rules": [
     {
       "id": "net.ingress",
+      "label": "A firewall (security group) lets new traffic in",
       "resource_type": "AWS::EC2::SecurityGroup",
       "property": "SecurityGroupIngress",
       "severity": "critical",
@@ -11,6 +12,7 @@
     },
     {
       "id": "net.egress",
+      "label": "A firewall (security group) lets new traffic out",
       "resource_type": "AWS::EC2::SecurityGroup",
       "property": "SecurityGroupEgress",
       "severity": "high",
@@ -19,6 +21,7 @@
     },
     {
       "id": "s3.public-access",
+      "label": "A bucket's public-access protection is turned off",
       "resource_type": "AWS::S3::Bucket",
       "property": "PublicAccessBlockConfiguration",
       "severity": "critical",
@@ -27,6 +30,7 @@
     },
     {
       "id": "s3.versioning",
+      "label": "A bucket's versioning is turned off",
       "resource_type": "AWS::S3::Bucket",
       "property": "VersioningConfiguration",
       "severity": "high",
@@ -35,6 +39,7 @@
     },
     {
       "id": "config.runtime-value",
+      "label": "A setting's value (SSM parameter) is changed",
       "resource_type": "AWS::SSM::Parameter",
       "property": "Value",
       "severity": "medium",
@@ -43,6 +48,7 @@
     },
     {
       "id": "hygiene.tags",
+      "label": "Tags are added, changed or removed",
       "resource_type": "*",
       "property": "Tags",
       "severity": "low",

@@ -20,21 +20,23 @@ def metric(name: str, value: float = 1, unit: str = "Count") -> None:
     }))
 
 
-def publish(sns, topic_arn: str, incident: dict, headline: str) -> None:
+def publish(sns, topic_arn: str, incident: dict, headline: str = "") -> None:
+    """Email in plain words: what changed, where, who, what Plumb did, what to do next."""
     if not topic_arn:
         return
+    from .explain import outcome, what, where, who
     sev = incident.get("severity", "medium")
-    subject = f"Plumb {ICON.get(sev, '')} {headline}"[:99]
+    subject = f"Plumb {ICON.get(sev, '')} {what(incident)}"[:99]
     lines = [
-        headline, "",
-        f"Incident:   {incident.get('id')}",
-        f"Status:     {incident.get('status')}",
-        f"Resource:   {incident.get('resource_type')} {incident.get('physical_id')}",
-        f"Stack:      {incident.get('stack') or '-'} / {incident.get('logical_id') or '-'}",
-        f"Changed by: {incident.get('actor') or 'unknown'} via {incident.get('event_name') or incident.get('source')}",
-        f"Policy:     {incident.get('rule_id')} -> {incident.get('action')}",
-        f"Why:        {incident.get('why')}",
+        f"{what(incident)}.",
+        f"Where:   {where(incident)}",
+        f"Who:     {who(incident)}",
         "",
-        "Open the Plumb console (make console) to review, revert or accept.",
+        outcome(incident),
+        "",
+        f"Why this rule: {incident.get('why') or '-'}",
+        "",
+        f"Details: plumb show {incident.get('id')}",
+        f"Undo:    plumb undo {incident.get('id')}     Keep: plumb keep {incident.get('id')}",
     ]
     sns.publish(TopicArn=topic_arn, Subject=subject, Message="\n".join(lines))
