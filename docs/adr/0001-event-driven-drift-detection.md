@@ -16,6 +16,6 @@ The simplest design runs `DetectStackDrift` on a schedule, for example nightly. 
 ## Observed in production (2026-12-14): why the safety net is not optional
 The first injected change (SSH opened) happened about 2 minutes after the brand-new trail started logging. CloudTrail recorded it, but it **never reached EventBridge**: the rule matched 0 events. A catch-all debug rule confirmed that delivery started working a few minutes later. The drift stayed live until the scheduled scan ran. The scan found it (`source: scheduled-scan`), reverted it and verified `IN_SYNC`. Without the scan, the event-driven design would have silently missed a critical exposure.
 
-Lesson for operators: after `make up`, do one warm-up injection before relying on the fast path.
+Lesson for operators: after `plumb setup` on a fresh account, do one warm-up `plumb try` (or wait ~10 minutes) before relying on the fast path. `plumb setup` prints this tip.
 - We depend on CloudTrail. `create_trail=true` creates a single-region, write-only management trail; the first copy of management events is free.
 - Plumb's own fixes also appear in CloudTrail, which needs a loop guard (`events.ignore_reason`).

@@ -1,6 +1,6 @@
 # Cost estimate (ap-south-1)
 
-Design rule: **nothing runs unless something changes.** No EC2, NAT gateway, load balancer or always-on compute. The governed workload (VPC, security group, S3 bucket, SSM parameter) costs nothing to exist.
+Design rule: **nothing runs unless something changes.** No EC2, NAT gateway, load balancer or always-on compute. The example stack (VPC, security group, S3 bucket, SSM parameter) costs nothing to exist.
 
 These are published list prices as we understand them. Re-check them in the [AWS Pricing Calculator](https://calculator.aws/) and attach a screenshot for evaluation.
 
@@ -20,7 +20,7 @@ These are published list prices as we understand them. Re-check them in the [AWS
 If left running idle for a month, the cost would be about $1–3, mostly CloudWatch metrics and alarms. That is why teardown is a one-liner:
 
 ```bash
-make down        # cleanup chaos SGs → terraform destroy → scripts/verify_teardown.sh
+plumb uninstall   # removes test SGs, terraform destroy, then searches the account for leftovers
 ```
 
-Tagging: every resource carries `project=plumb`, `managed-by=terraform`, `repo=…` (provider `default_tags`). The workload adds `owner` and `cost-center`, enforced by cfn-guard in CI and the Config `required-tags` rule at runtime. Cost Explorer can filter on any of these tags.
+Tagging: every resource carries `project=plumb`, `managed-by=terraform`, `repo=…` (provider `default_tags`). The example stack adds `owner` and `cost-center`, enforced by cfn-guard in CI and the Config `required-tags` rule at runtime. Cost Explorer can filter on any of these tags.
