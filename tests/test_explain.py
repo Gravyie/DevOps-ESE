@@ -76,3 +76,11 @@ def test_durations():
 def test_config_echo_of_a_stack_resource_is_hidden():
     assert explain.state({"kind": "compliance", "status": "RESOLVED", "stack": "payments-api"}) == "internal"
     assert explain.state({"kind": "compliance", "status": "RESOLVED"}) == "fixed"
+
+
+def test_found_by_regular_check_does_not_claim_time_since_change():
+    from plumb import explain
+    i = {"status": "RESOLVED", "resolved_by": "drift-loop", "mttr_ms": 2000, "source": "scheduled-scan"}
+    assert "after finding it" in explain.outcome(i)
+    i["source"] = "cloudtrail"
+    assert "after the change" in explain.outcome(i)

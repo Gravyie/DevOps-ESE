@@ -179,6 +179,8 @@ def outcome(i: dict) -> str:
             return f"Plumb ran an AWS fix-it runbook. AWS Config confirmed it is safe ({duration(took)})."
         if by == "config-reevaluation":
             return "AWS Config confirmed it is safe again."
+        if i.get("source") == "scheduled-scan":  # no CloudTrail event, so the time of the change is unknown
+            return f"Plumb put it back {duration(took)} after finding it, and checked that it matches Git."
         return f"Plumb put it back {duration(took)} after the change, and checked that it matches Git."
     if s == "AWAITING_APPROVAL":
         return "Plumb did not touch it, because this kind of change is sometimes on purpose. Undo it, or keep it and update Git."

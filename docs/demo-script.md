@@ -10,7 +10,7 @@ Everything needed to present Plumb: what to set up, what to open, what to show, 
 
 ```bash
 cd ~/Documents/Projects/DevOps_ESE && git pull
-export AWS_PROFILE=main
+unset AWS_PROFILE                # the demo account (970061059718) is the default profile
 plumb --version                 # plumb 1.0.0 (installed with pipx, works from any folder)
 plumb status                    # payments-api matches Git, nothing needs you
 plumb try open-ssh              # ends with "Fixed in Ns"
@@ -22,7 +22,7 @@ plumb try open-ssh              # ends with "Fixed in Ns"
 
 ## 2. Fifteen minutes before: open these
 
-**Terminal: 3 tabs**, each starting with `cd ~/Documents/Projects/DevOps_ESE && export AWS_PROFILE=main`.
+**Terminal: 3 tabs**, each starting with `cd ~/Documents/Projects/DevOps_ESE && unset AWS_PROFILE` (the demo account, 970061059718, is the default profile).
 
 | Tab | Run | Leave it |
 |---|---|---|
@@ -37,7 +37,7 @@ Make the terminal font large (⌘+ a few times).
 1. **Website**: http://127.0.0.1:8000
 2. **AWS diagram**: http://127.0.0.1:8000/docs/architecture.html (the official-icons diagram is at the top)
 3. **Plumb web view**: http://127.0.0.1:8710
-4. **AWS console, EC2 Security Groups**: https://ap-south-1.console.aws.amazon.com/ec2/home?region=ap-south-1#SecurityGroup:groupId=sg-0e1a02bca84322a98 (the example stack's security group). Log in beforehand.
+4. **AWS console, EC2 Security Groups**: https://ap-south-1.console.aws.amazon.com/ec2/home?region=ap-south-1#SecurityGroup:groupId=sg-0b2757bbccf95f5e7 (the example stack's security group). Log in beforehand.
 5. **AWS console, CloudFormation stack**: https://ap-south-1.console.aws.amazon.com/cloudformation/home?region=ap-south-1#/stacks (open `payments-api`, then the **Stack info** and **Drifts** tabs)
 6. **AWS console, CloudWatch dashboard**: https://ap-south-1.console.aws.amazon.com/cloudwatch/home?region=ap-south-1#dashboards/dashboard/plumb-overview
 7. **GitHub Actions**: https://github.com/Gravyie/DevOps-ESE/actions
@@ -60,7 +60,7 @@ Optional console tabs for questions (all region ap-south-1):
 | No internet, or AWS is down | Tab 2: stop it, run `plumb ui --demo`. Same screens, made-up data, labelled DEMO. Say so. |
 | `plumb try` waits a long time | CloudTrail can be slow after a quiet period. Run `plumb check` (compares everything now). The warm-up in section 2 prevents this. |
 | The console change isn't undone in ~15 s | Show `plumb status` in tab 3 and explain the 6-hourly full check; run `plumb check`. |
-| `plumb` errors about credentials | `export AWS_PROFILE=main` in that tab. |
+| `plumb` errors about credentials, or shows the wrong account | `unset AWS_PROFILE` in that tab; the first line of `plumb status` shows the account (970061059718). |
 | Website tab doesn't load | `make serve-site` again in tab 1, or open `docs/` on GitHub (tab 8). |
 
 ---
