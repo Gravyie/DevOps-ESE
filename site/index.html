@@ -132,8 +132,8 @@ plumb watch my-stack</pre>
 
   <section class="band"><div class="wrap">
     <h2 class="h2">Under the hood.</h2>
-    <p class="sub">Eleven AWS services, each with one job. Everything is deployed by Terraform and removed by one command.</p>
-    <div class="arch"><img src="docs/diagrams/01-architecture.svg" alt="Plumb architecture diagram"></div>
+    <p class="sub">Each AWS service has one job. Follow the numbers: a change by hand (1) is recorded (2), routed (3), compared with Git (4), fixed (5) and recorded (6). Everything is deployed by Terraform and removed by one command.</p>
+    <div class="arch"><img src="docs/diagrams/05-aws-architecture.png" alt="Plumb on AWS: the services and how a hand-made change flows through them"></div>
     <p style="margin-top:22px"><a class="btn" href="docs/architecture.html">Architecture</a> &nbsp; <a class="btn" href="docs/how-it-works.html">How it works</a></p>
   </div></section>
 </main>

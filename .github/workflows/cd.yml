@@ -45,12 +45,12 @@ jobs:
         run: |
           aws cloudformation deploy --stack-name payments-api --template-file workload/payments-api.yaml \
             --role-arn "${{ vars.PLUMB_CFN_EXEC_ROLE_ARN }}" --no-execute-changeset --no-fail-on-empty-changeset \
-            --tags plumb:governed=true owner=team-payments cost-center=cc-1042 project=plumb managed-by=terraform repo=${{ github.repository }}
+            --tags plumb:governed=true plumb:example=true owner=team-payments cost-center=cc-1042 project=plumb managed-by=terraform repo=${{ github.repository }}
       - name: deploy
         run: |
           aws cloudformation deploy --stack-name payments-api --template-file workload/payments-api.yaml \
             --role-arn "${{ vars.PLUMB_CFN_EXEC_ROLE_ARN }}" --no-fail-on-empty-changeset \
-            --tags plumb:governed=true owner=team-payments cost-center=cc-1042 project=plumb managed-by=terraform repo=${{ github.repository }}
+            --tags plumb:governed=true plumb:example=true owner=team-payments cost-center=cc-1042 project=plumb managed-by=terraform repo=${{ github.repository }}
       - name: verify no drift after deploy
         run: |
           id=$(aws cloudformation detect-stack-drift --stack-name payments-api --query StackDriftDetectionId --output text)
