@@ -216,7 +216,10 @@ def cmd_show(a):
     when = datetime.fromtimestamp((i.get("changed_at") or i["detected_at"]) / 1000).strftime("%Y-%m-%d %H:%M:%S")
     via = f" with {i['event_name']}" if i.get("event_name") else ""
     ip = f" from {i['source_ip']}" if i.get("source_ip") else ""
-    print(f"Changed by {i['who']}{via} at {when}{ip}\n")
+    if i["who"].startswith("found by"):  # no CloudTrail event: we know when Plumb found it, not who changed it
+        print(f"{i['who'].capitalize()} at {when}\n")
+    else:
+        print(f"Changed by {i['who']}{via} at {when}{ip}\n")
     if i["diff"]:
         w = max(len(d["git"]) for d in i["diff"])
         w = min(max(w, 10), 48)

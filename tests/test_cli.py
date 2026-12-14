@@ -96,3 +96,11 @@ def test_demo_try_ends_fixed(server):
         time.sleep(0.5)
     assert newest["what"] == "Port 22 (SSH) was opened to the whole internet"
     assert newest["state"] == "fixed"
+
+
+def test_diff_shows_not_there_instead_of_null():
+    from plumb_cli import view
+    rows = view._diff_rows({"resource_type": "AWS::EC2::SecurityGroup", "differences": [
+        {"PropertyPath": "/SecurityGroupIngress/0", "ExpectedValue": "null",
+         "ActualValue": '{"IpProtocol": "tcp", "FromPort": 22, "ToPort": 22, "CidrIp": "0.0.0.0/0"}'}]})
+    assert rows[0]["git"] == "(not there)" and "22" in rows[0]["live"]

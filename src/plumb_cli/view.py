@@ -34,7 +34,8 @@ def ago(ms: int | None) -> str:
 def _diff_rows(i: dict) -> list[dict]:
     rows = []
     for d in i.get("differences") or []:
-        exp, act = d.get("ExpectedValue") or "", d.get("ActualValue") or ""
+        # CloudFormation reports "null" for a value that does not exist on that side
+        exp, act = ((v if v != "null" else "") for v in (d.get("ExpectedValue") or "", d.get("ActualValue") or ""))
         if i.get("resource_type") == "AWS::EC2::SecurityGroup" and "Ingress" in d.get("PropertyPath", ""):
             exp, act = _rule(exp), _rule(act)
         elif d.get("PropertyPath", "").startswith("/Tags"):
