@@ -1,5 +1,9 @@
 # Architecture
 
+![Plumb on AWS, with the official AWS service icons](diagrams/05-aws-architecture.png)
+
+The AWS view above is drawn in code with the official AWS icons (`docs/diagrams/aws_architecture.py`, using the [diagrams](https://diagrams.mingrammer.com) library). The logical view below explains the same system step by step:
+
 ![Plumb architecture](diagrams/01-architecture.svg)
 
 The diagrams are drawn in code (`docs/diagrams/generate.py`) as editable [Excalidraw](https://excalidraw.com) files: [architecture](diagrams/01-architecture.excalidraw), [control loop](diagrams/02-control-loop.excalidraw), [drift vs compliance](diagrams/03-drift-vs-compliance.excalidraw), [sequence](diagrams/04-sequence-open-ssh.excalidraw).
