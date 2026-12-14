@@ -3,7 +3,7 @@
 **Keep your AWS CloudFormation stacks matching Git.**
 When someone changes a resource by hand (in the console, with the CLI, from a script), Plumb notices within seconds and compares it with Git. Then it does one of three things, depending on your rules: **undoes risky changes by itself**, **asks you** about changes that might be on purpose, or **tells you** about harmless ones.
 
-**[Website & docs](https://gravyie.github.io/DevOps-ESE/)** · [Getting started](docs/getting-started.md) · [How it works](docs/how-it-works.md) · [Commands](docs/commands.md)
+**[Docs](docs/getting-started.md)** · [Getting started](docs/getting-started.md) · [How it works](docs/how-it-works.md) · [Commands](docs/commands.md)
 
 ```text
 $ plumb try open-ssh
@@ -75,7 +75,8 @@ Built with CloudFormation, CloudTrail, EventBridge, Lambda (Python/boto3), AWS C
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/pytest          # no AWS needed
-make help                 # lint, policy gate, docs site
+make serve-site           # the website + docs on http://127.0.0.1:8000
+make help                 # lint, policy gate, demo
 ```
 
 CI runs the tests, `terraform validate`, `cfn-lint`, a cfn-guard policy gate (with a negative test), a package build check and a secret scan. CD deploys the example stack through GitHub OIDC with a required approval, then checks for drift.

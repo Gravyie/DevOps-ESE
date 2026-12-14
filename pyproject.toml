@@ -19,7 +19,7 @@ dev = ["pytest>=8", "cfn-lint>=1", "markdown>=3.5"]
 plumb = "plumb_cli.cli:main"
 
 [project.urls]
-Homepage = "https://gravyie.github.io/DevOps-ESE/"
+Homepage = "https://github.com/Gravyie/DevOps-ESE"
 Source = "https://github.com/Gravyie/DevOps-ESE"
 
 [tool.hatch.build.targets.wheel]
